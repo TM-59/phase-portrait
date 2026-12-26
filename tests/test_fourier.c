@@ -25,6 +25,12 @@ static double si_pi(void)
     return sum * h / 3;
 }
 
+/* The larger of m and d, and NaN when d is NaN (fmax would drop it and let a NaN pass). */
+static double worse(double m, double d)
+{
+    return d <= m ? m : d;
+}
+
 static double overshoot_limit(void)
 {
     return si_pi() / pi() - 0.5;
@@ -40,9 +46,9 @@ static void test_square_wave_coefficients(void)
     }
     double zero = 0;
     for (int k = 0; k <= 16; k++) {
-        zero = fmax(zero, fabs(fourier_coefficient(square_wave, k, FOURIER_COS, CELLS)));
+        zero = worse(zero, fabs(fourier_coefficient(square_wave, k, FOURIER_COS, CELLS)));
         if (k % 2 == 0) {
-            zero = fmax(zero, fabs(fourier_coefficient(square_wave, k, FOURIER_SIN, CELLS)));
+            zero = worse(zero, fabs(fourier_coefficient(square_wave, k, FOURIER_SIN, CELLS)));
         }
     }
     CHECK_LE(zero, 1e-12);
