@@ -2,15 +2,47 @@
 
 Analysis and differential equations in C11: Fourier series, ODE stability, chaos and complex maps, each theorem checked numerically.
 
-Plain C11 with only `libm`. Every theorem the code relies on is stated in the theory handbook (`docs/theory`) with a figure, the function that implements it and the test that checks it numerically.
+Plain C11 with only `libm`. Every theorem the code relies on is stated in the theory handbook ([docs/theory](docs/theory/README.md)) with its assumptions, a proof outline or a reference, a figure, the function that implements it and the test that checks it numerically.
 
-## Status
+## Models
 
-Work in progress. The first model and the theory handbook skeleton come in M1.
+### Fourier series and the Gibbs phenomenon
+
+The square wave $\operatorname{sign} x$ on $(-\pi, \pi)$ has the Fourier series $\frac{4}{\pi}\sum_{k \text{ odd}} \frac{\sin kx}{k}$. Its partial sums converge in the mean square (Parseval) and at every point, but next to the jump they overshoot by a fixed fraction of the jump however many terms are taken ([src/fourier.c](src/fourier.c), theory in [docs/theory/01-fourier-gibbs.md](docs/theory/01-fourier-gibbs.md)).
+
+![Partial sums next to the jump, rescaled](docs/theory/figures/gibbs-zoom.svg)
+
+![Overshoot against the number of harmonics](docs/theory/figures/gibbs.svg)
+
+What `make test` compares with theory (measured on the current code; $S_n$ has $n$ odd harmonics, integrals by the three-point Gauss–Legendre rule on 20 000 cells):
+
+| Check | Measured | Theory | Difference | Tolerance |
+|---|---|---|---|---|
+| Overshoot $(\max S_n - 1)/2$ as a fraction of the jump, $n = 1000$ | 0.089489914 | $\mathrm{Si}(\pi)/\pi - 1/2 = 0.089489872$ | $4.7 \times 10^{-7}$ (relative) | 0.1 % |
+| Place of the peak, $n = 1000$ | 0.001570796382 | $\pi/(2n) = 0.001570796327$ | $3.5 \times 10^{-8}$ (relative) | $1 \times 10^{-6}$ |
+| Order of the excess of the overshoot, $n = 100 \to 1000$ | 2.000005 | 2 | $2.4 \times 10^{-6}$ (relative) | 2 % |
+| Excess $\times\, 24 n^2$, $n = 100$ | 1.000011 | 1 | $1.1 \times 10^{-5}$ | 1 % |
+| Coefficients $b_k$, $k = 1, 3, \dots, 15$ | largest relative error $9.4 \times 10^{-15}$ | $4/(\pi k)$ | — | $1 \times 10^{-9}$ |
+| Mean-square error $\int (f - S_n)^2$, $n = 1, 4, 16, 64$ | largest relative error $1.3 \times 10^{-13}$ | Parseval: $2\pi - \frac{16}{\pi}\sum_{j \le n} (2j-1)^{-2}$ | — | $1 \times 10^{-8}$ |
+| $n \int (f - S_n)^2$, $n = 64$ | 1.273213643 | $4/\pi = 1.273239545$ | $2.0 \times 10^{-5}$ (relative) | $1 \times 10^{-4}$ |
+
+The peak moves towards the jump as $\pi/(2n)$ but keeps its height of about 8.95 % of the jump: the series converges at every point, never uniformly near the jump. The height is the midpoint rule for $\frac{2}{\pi}\int_0^{\pi} \frac{\sin t}{t}\,\mathrm{d}t$, which is why the excess falls exactly as $1/(24 n^2)$.
+
+## Running
+
+```sh
+make               # build the tests and the figure generator
+make test          # the models against theory (under a second)
+make check         # build, tests and the theory handbook check
+make theory-figs   # regenerate docs/theory/figures and values.md
+make theory-check  # docs/theory against the code
+```
+
+Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard library only).
 
 ## Planned models
 
-Analysis and differential equations: Fourier series and the Gibbs phenomenon, Picard iteration and existence of ODE solutions, Linear stability of fixed points, Lorenz system and the largest Lyapunov exponent, Logistic map and the Feigenbaum constant, Mandelbrot set and its area estimate, Residue theorem for real integrals, Conformal maps preserve angles, Heat equation and the maximum principle.
+Analysis and differential equations: Picard iteration and existence of ODE solutions, Linear stability of fixed points, Lorenz system and the largest Lyapunov exponent, Logistic map and the Feigenbaum constant, Mandelbrot set and its area estimate, Residue theorem for real integrals, Conformal maps preserve angles, Heat equation and the maximum principle.
 
 ## License
 
