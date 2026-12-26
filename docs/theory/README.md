@@ -35,7 +35,7 @@ The square wave is $f(x) = -1$ on $(-\pi, 0)$, $f(x) = 1$ on $(0, \pi)$ and $f =
 | `test_square_wave_coefficients` | $b_k$ for $k = 1, 3, \dots, 15$ against $4/(\pi k)$; $b_k$ for even $k \le 16$ and $a_k$ for $k \le 16$ against 0 | $1 \times 10^{-9}$ (relative); $1 \times 10^{-12}$ (absolute) |
 | `test_parseval_mean_square_error` | $\int (f - S_n)^2$ by quadrature against $2\pi - \pi \sum_{j \le n} 16/(\pi^2 (2j-1)^2)$ for $n = 1, 4, 16, 64$; $n \int (f - S_n)^2$ at $n = 64$ against $4/\pi$ | $1 \times 10^{-8}$ (relative); $1 \times 10^{-4}$ (relative) |
 | `test_gibbs_overshoot_limit` | $(\max S_n - 1)/2$ for $n = 1000$ against $\mathrm{Si}(\pi)/\pi - 1/2$, with $\mathrm{Si}(\pi)$ by Simpson's rule in the test; that limit against 0.0895; the place of the maximum against $\pi/(2n)$; the overshoot at $n = 100$ and $n = 10\,000$ | 0.1 % (relative); 0.1 %; $1 \times 10^{-6}$ (relative); 0.1 % |
-| `test_gibbs_excess_falls_as_n_squared` | observed order $\log_{10}(e_{100}/e_{1000})$ of the excess $e_n$ of the overshoot over its limit; $24 n^2 e_n$ at $n = 100$ | within 2 % of 2; within 1 % of 1 |
+| `test_gibbs_excess_falls_as_n_squared` | observed order $\log_{10}(e_{100}/e_{1000})$ of the excess $e_n$ of the overshoot over its limit; $e_n \cdot 24 n^2$ at $n = 100$ | within 2 % of 2; within 1 % of 1 |
 | `test_pointwise_convergence_away_from_the_jump` | $\lvert S_n(\pi/2) - 1 \rvert$ for $n = 10, 100, 1000$ against the alternating-series bound $\frac{4}{\pi (2n+1)}$; $\max S_n - 1$ for the same $n$ stays above 0.17 | $\le$ bound; $\ge 0.17$ |
 
 ## Public functions that state no law

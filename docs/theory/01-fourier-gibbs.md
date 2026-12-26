@@ -62,7 +62,7 @@ with an excess $e_n = \frac{S_n(x_n) - 1}{2} - \big(\frac{\mathrm{Si}(\pi)}{\pi}
 
 ![The partial sums near the jump, rescaled](figures/gibbs-zoom.svg)
 
-*Figure: $S_n$ against $n x/\pi$ near the jump for $n = 5$, $20$ and $200$. Rescaled this way the curves almost coincide: the peak sits at $n x/\pi = 1/2$ with the same height for every $n$.*
+*Figure: $S_n$ against $n x/\pi$ near the jump for $n = 5$, $n = 20$ and $n = 200$. Rescaled this way the curves almost coincide: the peak sits at $n x/\pi = 1/2$ with the same height for every $n$.*
 
 ![Overshoot against the number of harmonics](figures/gibbs.svg)
 
@@ -78,4 +78,4 @@ the composite midpoint rule for $\frac{2}{\pi}\int_0^{\pi} \frac{\sin t}{t}\,\ma
 
 **Code.** `gibbs_peak` in `src/fourier.c` locates the largest value of $S_n$ on $(0, \pi/n)$ by golden-section search (it does not assume $x_n = \pi/(2n)$) and returns its place, height and overshoot fraction; `gibbs_limit` evaluates $\mathrm{Si}(\pi)/\pi - 1/2$ from the power series $\mathrm{Si}(x) = \sum_{k \ge 0} \frac{(-1)^k x^{2k+1}}{(2k+1)(2k+1)!}$; `square_partial_sum` evaluates $S_n(\pi/2)$.
 
-**Numerical check.** `test_gibbs_overshoot_limit` (at $n = 1000$ the overshoot equals $\mathrm{Si}(\pi)/\pi - 1/2$ within 0.1 %, with $\mathrm{Si}(\pi)$ computed independently by Simpson's rule in the test; that limit equals 0.0895 within 0.1 %; the maximum is at $\pi/(2n)$ within a relative $1 \times 10^{-6}$; the overshoot at $n = 100$ and $n = 10\,000$ is also within 0.1 % of the limit), `test_gibbs_excess_falls_as_n_squared` (the observed order of $e_n$ between $n = 100$ and $n = 1000$ is within 2 % of 2, and $24 n^2 e_n$ at $n = 100$ is within 1 % of 1) and `test_pointwise_convergence_away_from_the_jump` ($\lvert S_n(\pi/2) - 1 \rvert$ is below $\frac{4}{\pi(2n+1)}$ for $n = 10, 100, 1000$ while $\max S_n - 1$ stays above 0.17).
+**Numerical check.** `test_gibbs_overshoot_limit` (at $n = 1000$ the overshoot equals $\mathrm{Si}(\pi)/\pi - 1/2$ within 0.1 %, with $\mathrm{Si}(\pi)$ computed independently by Simpson's rule in the test; that limit equals 0.0895 within 0.1 %; the maximum is at $\pi/(2n)$ within a relative $1 \times 10^{-6}$; the overshoot at $n = 100$ and $n = 10\,000$ is also within 0.1 % of the limit), `test_gibbs_excess_falls_as_n_squared` (the observed order of $e_n$ between $n = 100$ and $n = 1000$ is within 2 % of 2, and $e_n \cdot 24 n^2$ at $n = 100$ is within 1 % of 1) and `test_pointwise_convergence_away_from_the_jump` ($\lvert S_n(\pi/2) - 1 \rvert$ is below $\frac{4}{\pi(2n+1)}$ for $n = 10, 100, 1000$ while $\max S_n - 1$ stays above 0.17).
