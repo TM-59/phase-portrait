@@ -1,0 +1,44 @@
+# Measured values
+
+Written by `make theory-figs` (tests/theory_figs.c); do not edit by hand.
+
+Square wave with jump 2 at x = 0; integrals by the three-point Gauss-Legendre rule on 20000 cells.
+
+| Figure | Point | Value |
+|---|---|---|
+| coefficients | k = 1 | b_k = 1.273239544735 (4 / (pi k) = 1.273239544735), a_k = 7.3e-17 |
+| coefficients | k = 2 | b_k = 1.6e-19 (theory 0), a_k = -1.2e-17 |
+| coefficients | k = 3 | b_k = 0.424413181578 (4 / (pi k) = 0.424413181578), a_k = 7.7e-17 |
+| coefficients | k = 4 | b_k = 7.4e-17 (theory 0), a_k = -3.5e-18 |
+| coefficients | k = 5 | b_k = 0.254647908947 (4 / (pi k) = 0.254647908947), a_k = 1.7e-16 |
+| coefficients | k = 6 | b_k = -8.1e-17 (theory 0), a_k = 2.1e-17 |
+| coefficients | k = 7 | b_k = 0.181891363534 (4 / (pi k) = 0.181891363534), a_k = -2.4e-17 |
+| coefficients | k = 8 | b_k = 3.0e-17 (theory 0), a_k = 1.3e-16 |
+| coefficients | k = 9 | b_k = 0.141471060526 (4 / (pi k) = 0.141471060526), a_k = 2.8e-17 |
+| coefficients | k = 10 | b_k = 3.2e-16 (theory 0), a_k = 3.4e-17 |
+| coefficients | k = 11 | b_k = 0.115749049521 (4 / (pi k) = 0.115749049521), a_k = 4.4e-17 |
+| coefficients | k = 12 | b_k = 2.4e-17 (theory 0), a_k = 3.8e-17 |
+| coefficients | k = 13 | b_k = 0.097941503441 (4 / (pi k) = 0.097941503441), a_k = 1.1e-17 |
+| coefficients | k = 14 | b_k = -1.4e-16 (theory 0), a_k = -1.2e-17 |
+| coefficients | k = 15 | b_k = 0.084882636316 (4 / (pi k) = 0.084882636316), a_k = 2.4e-17 |
+| coefficients | k = 16 | b_k = 6.8e-18 (theory 0), a_k = 1.3e-17 |
+| mean square | n = 1 | E_n = 1.190227128239, 4 / (pi n) = 1.273239544735, n E_n = 1.190227128 |
+| mean square | n = 2 | E_n = 0.624342886134, 4 / (pi n) = 0.636619772368, n E_n = 1.248685772 |
+| mean square | n = 4 | E_n = 0.316686636958, 4 / (pi n) = 0.318309886184, n E_n = 1.266746548 |
+| mean square | n = 8 | E_n = 0.158948829698, 4 / (pi n) = 0.159154943092, n E_n = 1.271590638 |
+| mean square | n = 16 | E_n = 0.079551602728, 4 / (pi n) = 0.079577471546, n E_n = 1.272825644 |
+| mean square | n = 32 | E_n = 0.039785498863, 4 / (pi n) = 0.039788735773, n E_n = 1.273135964 |
+| mean square | n = 64 | E_n = 0.019893963169, 4 / (pi n) = 0.019894367886, n E_n = 1.273213643 |
+| mean square | n = 128 | E_n = 0.009947133350, 4 / (pi n) = 0.009947183943, n E_n = 1.273233069 |
+| gibbs zoom | n = 5 | peak at n x / pi = 0.500000004, S_n = 1.182328209 |
+| gibbs zoom | n = 20 | peak at n x / pi = 0.500000006, S_n = 1.179188137 |
+| gibbs zoom | n = 200 | peak at n x / pi = 0.500000015, S_n = 1.178981828 |
+| gibbs | n = 1 | overshoot 0.136619772368 (limit 0.089489872236), excess 4.713e-02, 24 n^2 excess 1.131118, peak at x = 1.570796337332 (pi / (2n) = 1.570796326795) |
+| gibbs | n = 2 | overshoot 0.100210877438 (limit 0.089489872236), excess 1.072e-02, 24 n^2 excess 1.029216, peak at x = 0.785398170960 (pi / (2n) = 0.785398163397) |
+| gibbs | n = 5 | overshoot 0.091164104429 (limit 0.089489872236), excess 1.674e-03, 24 n^2 excess 1.004539, peak at x = 0.314159267581 (pi / (2n) = 0.314159265359) |
+| gibbs | n = 10 | overshoot 0.089907009809 (limit 0.089489872236), excess 4.171e-04, 24 n^2 excess 1.001130, peak at x = 0.157079632921 (pi / (2n) = 0.157079632679) |
+| gibbs | n = 20 | overshoot 0.089594068304 (limit 0.089489872236), excess 1.042e-04, 24 n^2 excess 1.000282, peak at x = 0.078539817219 (pi / (2n) = 0.078539816340) |
+| gibbs | n = 50 | overshoot 0.089506539655 (limit 0.089489872236), excess 1.667e-05, 24 n^2 excess 1.000045, peak at x = 0.031415926718 (pi / (2n) = 0.031415926536) |
+| gibbs | n = 100 | overshoot 0.089494038950 (limit 0.089489872236), excess 4.167e-06, 24 n^2 excess 1.000011, peak at x = 0.015707963294 (pi / (2n) = 0.015707963268) |
+| gibbs | n = 1000 | overshoot 0.089489913903 (limit 0.089489872236), excess 4.167e-08, 24 n^2 excess 1.000000, peak at x = 0.001570796382 (pi / (2n) = 0.001570796327) |
+| gibbs | n = 10000 | overshoot 0.089489872653 (limit 0.089489872236), excess 4.167e-10, 24 n^2 excess 1.000004, peak at x = 0.000157079634 (pi / (2n) = 0.000157079633) |
