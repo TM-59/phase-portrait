@@ -31,6 +31,16 @@ static double worse(double m, double d)
     return d <= m ? m : d;
 }
 
+/* worse keeps a NaN held in either argument, so an error seeded with NaN for a refused call stays
+ * NaN after finite values are folded in. */
+static void test_worse_keeps_nan(void)
+{
+    CHECK(isnan(worse(NAN, 1.0)));
+    CHECK(isnan(worse(1.0, NAN)));
+    CHECK(worse(1.0, 2.0) == 2.0);
+    CHECK(worse(2.0, 1.0) == 2.0);
+}
+
 static double overshoot_limit(void)
 {
     return si_pi() / pi() - 0.5;
@@ -109,5 +119,6 @@ int main(void)
     RUN(test_gibbs_overshoot_limit);
     RUN(test_gibbs_excess_falls_as_n_squared);
     RUN(test_pointwise_convergence_away_from_the_jump);
+    RUN(test_worse_keeps_nan);
     CHECK_DONE();
 }
