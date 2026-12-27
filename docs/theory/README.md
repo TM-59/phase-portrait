@@ -81,7 +81,7 @@ The square wave is $f(x) = -1$ on $(-\pi, 0)$, $f(x) = 1$ on $(0, \pi)$ and $f =
 | `test_neighbours_separate_at_the_largest_exponent` | $\ln 10^5$ over the mean time from $10^{-8}$ to $10^{-3}$ for 190 pairs of orbits against 0.90566 | 10 % |
 | `test_first_bifurcations_are_known_exactly` | $r_1, r_2, r_3$ of the logistic map against 3, $1 + \sqrt 6$ and OEIS A086181; a fixed point with multiplier $-0.9$; the superstable cycle of period 2 against $1 + \sqrt 5$ | $1 \times 10^{-12}$ (relative) |
 | `test_attractor_has_the_period_between_the_bifurcations` | the period of the attractor in the middle of six intervals against $2^n$; period 3 at $r = 3.83$; none near $r = 4$ | exact |
-| `test_ratios_tend_to_feigenbaums_constant` | $\delta_n$ against 4.669 for the logistic map ($n \ge 2$) and the sine map ($n \ge 3$); $\delta_9$ against OEIS A006890 | 0.5 %; $1 \times 10^{-6}$ (relative) |
+| `test_ratios_tend_to_feigenbaums_constant` | $\delta_n$ against 4.669 for the logistic map ($n \ge 3$) and the sine map ($n \ge 4$); $\delta_{10}$ against OEIS A006890 | 0.5 %; $1 \times 10^{-6}$ (relative) |
 | `test_bifurcations_accumulate` | $r_{11}$ plus the rest of the geometric series against OEIS A098587 | $1 \times 10^{-10}$ (relative) |
 | `test_lyapunov_exponent` | $\lambda$ at $r = 4$ against $\ln 2$, at $r = 3.2$ and $r = 2.5$ against the multipliers, its sign at $r = 3.83$ and $r = 3.9$ | $1 \times 10^{-3}$; $1 \times 10^{-9}$ (relative); exact |
 | `test_worse_keeps_nan` | the helper `worse` that folds the largest error: `worse(NaN, 1)` and `worse(1, NaN)` are NaN, so an error seeded with NaN for a refused call stays NaN; `worse(1, 2)` and `worse(2, 1)` are 2 | exact |

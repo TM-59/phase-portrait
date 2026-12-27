@@ -30,15 +30,15 @@ the same number for all of them. For the logistic map $r_\infty = 3.569945671\ld
 
 ![Ratios of successive intervals](figures/feigenbaum.svg)
 
-*Figure: $\log_{10}\lvert\delta_n/\delta - 1\rvert$ against $n$ for the logistic map and the sine map. The error falls by a factor of about $4.7$ per doubling.*
+*Figure: $\log_{10}\lvert\delta_n/\delta - 1\rvert$ against $n$ for the logistic map and the sine map. For the sine map the error falls by a factor of about $4.7$ per doubling, for the logistic map less evenly.*
 
-**Assumptions and where they break.** The maximum must be quadratic: for $\lvert x - \frac12\rvert^z$ with another $z$ the constant is different. The theorem is about the limit; the first ratio is still 1.8 % off for the logistic map.
+**Assumptions and where they break.** The maximum must be quadratic: for $\lvert x - \frac12\rvert^z$ with another $z$ the constant is different. The theorem is about the limit; the first ratio, $\delta_2$, is still 1.8 % off for the logistic map.
 
 **Proof outline.** Doubling followed by rescaling, $(Tg)(x) = \alpha\, g(g(x/\alpha))$, has a fixed point in a space of functions. Its derivative there has one eigenvalue outside the unit circle, $\delta$. Families that cross the stable manifold cross the surfaces "period $2^n$ loses stability" at distances that shrink by $1/\delta$. Feigenbaum (1978) found this numerically and by this argument; Lanford (1982) proved it with the help of a computer. Digits of $\delta$ are in OEIS A006890.
 
 **Code.** `period_doubling`. The factor 4.5 in it is only the first guess for the place of the next cycle, which Newton's method then finds; the ratios do not contain it.
 
-**Numerical check.** `test_ratios_tend_to_feigenbaums_constant`: with doublings up to period 2048, $\delta_n$ is within 0.5 % of 4.669 from $n = 2$ on for the logistic map and from $n = 3$ on for the sine map, and $\delta_{9}$ equals $\delta$ within a relative $1 \times 10^{-6}$ for both ($n$ counts the intervals from 1). `test_bifurcations_accumulate`: $r_{11}$ plus the rest of the geometric series equals $r_\infty$ (OEIS A098587) within a relative $1 \times 10^{-10}$.
+**Numerical check.** `test_ratios_tend_to_feigenbaums_constant`: with doublings up to period 2048, $\delta_n$ is within 0.5 % of 4.669 from $n = 3$ on for the logistic map and from $n = 4$ on for the sine map, and $\delta_{10}$ equals $\delta$ within a relative $1 \times 10^{-6}$ for both. `test_bifurcations_accumulate`: $r_{11}$ plus the rest of the geometric series equals $r_\infty$ (OEIS A098587) within a relative $1 \times 10^{-10}$.
 
 ## S15 — The Lyapunov exponent of the map
 
