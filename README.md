@@ -58,6 +58,23 @@ The eigenvalues of the Jacobian at a fixed point say whether its neighbours come
 
 The last system has a centre as linear part, yet its orbits spiral in: with eigenvalues on the imaginary axis the linear part decides nothing.
 
+### The Lorenz system
+
+Three equations without a random term whose orbits cannot be forecast for long: the distance of neighbours grows like $e^{\lambda_1 t}$ with the largest Lyapunov exponent $\lambda_1 \approx 0.906$ ([src/lorenz.c](src/lorenz.c), theory in [docs/theory/04-lorenz.md](docs/theory/04-lorenz.md)).
+
+![The Lorenz attractor](docs/theory/figures/lorenz-attractor.svg)
+
+![Distance of neighbouring orbits](docs/theory/figures/lorenz-separation.svg)
+
+For $\sigma = 10$, $\rho = 28$, $\beta = 8/3$; the reference values are those of Viswanath (1998), $0.90566 \pm 0.00007$:
+
+| Check | Measured | Reference | Tolerance |
+|---|---|---|---|
+| $\lambda_1$ from three starts, $T = 10^4$ | 0.90473, 0.90641, 0.90744 | 0.906 | 2 % |
+| $\lambda_3$ | $-14.5713$, $-14.5731$, $-14.5743$ | $-14.57233$ | 0.2 % |
+| $\lambda_1 + \lambda_2 + \lambda_3$ | $-13.6666665$ | $-41/3$ (theorem) | $1 \times 10^{-4}$ (relative) |
+| Rate at which 190 pairs of orbits separate from $10^{-8}$ to $10^{-3}$ | 0.90533 | 0.90566 | 10 % |
+
 ## Running
 
 ```sh
@@ -72,7 +89,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Analysis and differential equations: Lorenz system and the largest Lyapunov exponent, Logistic map and the Feigenbaum constant, Mandelbrot set and its area estimate, Residue theorem for real integrals, Conformal maps preserve angles, Heat equation and the maximum principle.
+Analysis and differential equations: Logistic map and the Feigenbaum constant, Mandelbrot set and its area estimate, Residue theorem for real integrals, Conformal maps preserve angles, Heat equation and the maximum principle.
 
 ## License
 

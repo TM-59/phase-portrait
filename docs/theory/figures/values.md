@@ -108,3 +108,6 @@ Square wave with jump 2 at x = 0; integrals by the three-point Gauss-Legendre ru
 | centre | a = -1 | r(40) = 0.074535599, formula 0.074535599 |
 | centre | a = 0 | r(40) = 0.100000000, formula 0.100000000 |
 | centre | a = 1 | r(40) = 0.223606797, formula 0.223606798 |
+| lorenz exponent | from (1, 1, 1), T = 10000 | exponents 0.90543, -0.00030, -14.57180, sum -13.666667 (-41/3 = -13.666667) |
+| lorenz exponent | from (-5, 3, 20), T = 10000 | exponents 0.90436, 0.00125, -14.57227, sum -13.666667 (-41/3 = -13.666667) |
+| lorenz exponent | from (0.1, -8, 35), T = 10000 | exponents 0.90655, 0.00060, -14.57382, sum -13.666667 (-41/3 = -13.666667) |
