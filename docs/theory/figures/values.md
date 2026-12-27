@@ -111,3 +111,22 @@ Square wave with jump 2 at x = 0; integrals by the three-point Gauss-Legendre ru
 | lorenz exponent | from (1, 1, 1), T = 10000 | exponents 0.90543, -0.00030, -14.57180, sum -13.666667 (-41/3 = -13.666667) |
 | lorenz exponent | from (-5, 3, 20), T = 10000 | exponents 0.90436, 0.00125, -14.57227, sum -13.666667 (-41/3 = -13.666667) |
 | lorenz exponent | from (0.1, -8, 35), T = 10000 | exponents 0.90655, 0.00060, -14.57382, sum -13.666667 (-41/3 = -13.666667) |
+| feigenbaum | r x (1 - x), n = 2 | r_n = 3.44948974278318, delta_n = 4.751446218 |
+| feigenbaum | r x (1 - x), n = 3 | r_n = 3.54409035955192, delta_n = 4.656251018 |
+| feigenbaum | r x (1 - x), n = 4 | r_n = 3.56440726609543, delta_n = 4.668242236 |
+| feigenbaum | r x (1 - x), n = 5 | r_n = 3.56875941954383, delta_n = 4.668739469 |
+| feigenbaum | r x (1 - x), n = 6 | r_n = 3.56969160980140, delta_n = 4.669132151 |
+| feigenbaum | r x (1 - x), n = 7 | r_n = 3.56989125937812, delta_n = 4.669183004 |
+| feigenbaum | r x (1 - x), n = 8 | r_n = 3.56993401837398, delta_n = 4.669198082 |
+| feigenbaum | r x (1 - x), n = 9 | r_n = 3.56994317604840, delta_n = 4.669200804 |
+| feigenbaum | r x (1 - x), n = 10 | r_n = 3.56994513734217, delta_n = 4.669201553 |
+| feigenbaum | r sin(pi x), n = 2 | r_n = 0.83326635374569, delta_n = 4.470898651 |
+| feigenbaum | r sin(pi x), n = 3 | r_n = 0.85860905990212, delta_n = 4.628708562 |
+| feigenbaum | r sin(pi x), n = 4 | r_n = 0.86408417370872, delta_n = 4.660516215 |
+| feigenbaum | r sin(pi x), n = 5 | r_n = 0.86525896069663, delta_n = 4.667351596 |
+| feigenbaum | r sin(pi x), n = 6 | r_n = 0.86551066382286, delta_n = 4.668804534 |
+| feigenbaum | r sin(pi x), n = 7 | r_n = 0.86556457550933, delta_n = 4.669116692 |
+| feigenbaum | r sin(pi x), n = 8 | r_n = 0.86557612195163, delta_n = 4.669183409 |
+| feigenbaum | r sin(pi x), n = 9 | r_n = 0.86557859485563, delta_n = 4.669197711 |
+| feigenbaum | r sin(pi x), n = 10 | r_n = 0.86557912447638, delta_n = 4.669200814 |
+| logistic exponent | r = 4 | 0.693110564 (ln 2 = 0.693147181) |

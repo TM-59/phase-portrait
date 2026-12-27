@@ -14,5 +14,6 @@ const char *fig_path(const char *name);
 int figs_picard(void);
 int figs_stability(void);
 int figs_lorenz(void);
+int figs_doubling(void);
 
 #endif

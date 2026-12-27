@@ -75,6 +75,19 @@ For $\sigma = 10$, $\rho = 28$, $\beta = 8/3$; the reference values are those of
 | $\lambda_1 + \lambda_2 + \lambda_3$ | $-13.6666665$ | $-41/3$ (theorem) | $1 \times 10^{-4}$ (relative) |
 | Rate at which 190 pairs of orbits separate from $10^{-8}$ to $10^{-3}$ | 0.90533 | 0.90566 | 10 % |
 
+### The logistic map and the Feigenbaum constant
+
+Repeating $x \mapsto rx(1 - x)$ gives cycles of period 1, 2, 4, 8, … as $r$ grows, and the intervals between the doublings shrink by a factor that tends to 4.669… for every map with a quadratic maximum ([src/doubling.c](src/doubling.c), theory in [docs/theory/05-period-doubling.md](docs/theory/05-period-doubling.md)).
+
+![Attractor of the logistic map against r](docs/theory/figures/logistic-attractor.svg)
+
+| Check | Measured | Reference | Tolerance |
+|---|---|---|---|
+| Doublings at $r_1$, $r_2$, $r_3$ | 3, 3.449489742783178, 3.544090359551923 | 3, $1 + \sqrt 6$, OEIS A086181 | $1 \times 10^{-12}$ (relative) |
+| $\delta_3$, $\delta_4$, …, $\delta_{10}$ of the logistic map | 4.65625, 4.66824, …, 4.66920155 | 4.669 | 0.5 % |
+| $\delta_{10}$ of $r\sin\pi x$ | 4.66920081 | 4.66920161 (OEIS A006890) | $1 \times 10^{-6}$ (relative) |
+| Lyapunov exponent at $r = 4$, $10^6$ steps | 0.69314704 | $\ln 2 = 0.69314718$ | $1 \times 10^{-3}$ (relative) |
+
 ## Running
 
 ```sh
@@ -89,7 +102,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Analysis and differential equations: Logistic map and the Feigenbaum constant, Mandelbrot set and its area estimate, Residue theorem for real integrals, Conformal maps preserve angles, Heat equation and the maximum principle.
+Analysis and differential equations: Mandelbrot set and its area estimate, Residue theorem for real integrals, Conformal maps preserve angles, Heat equation and the maximum principle.
 
 ## License
 

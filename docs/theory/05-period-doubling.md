@@ -10,7 +10,7 @@ $$r_1 = 3, \qquad r_2 = 1 + \sqrt 6 = 3.4494897\ldots, \qquad r_3 = 3.5440903\ld
 
 ![Attractor against r](figures/logistic-attractor.svg)
 
-*Figure: the values that the orbit of $x = \frac12$ takes after 2000 steps, for 630 values of $r$. The branches split at $r_1, r_2, \dots$; the white bands beyond $r = 3.57$ are windows with a stable cycle, the widest with period 3.*
+*Figure: the values that the orbit of $x = \frac12$ takes in 200 steps after the first 2000, for 630 values of $r$. The branches split at $r_1, r_2, \dots$; the white bands beyond $r = 3.57$ are windows with a stable cycle, the widest with period 3.*
 
 **Assumptions and where they break.** The attractor is seen by the orbit of the maximum $x = \frac12$: a stable cycle of the logistic map attracts it, so there is at most one (Fatou, Singer). At a doubling itself the approach is slower than any geometric rate, and an orbit does not show the cycle in reasonable time.
 
