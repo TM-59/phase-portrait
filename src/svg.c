@@ -40,6 +40,39 @@ static void extend(const Series *s, int axis, double *lo, double *hi, int *first
     }
 }
 
+/* The title, the grid with its numbers, the frame and the axis labels. */
+static void axes(FILE *fp, const Chart *chart, double x0, double x1, double y0, double y1)
+{
+    double pw = W - ML - MR, ph = H - MT - MB;
+    fprintf(fp, "<text x=\"%d\" y=\"26\" font-size=\"16\" font-weight=\"bold\" fill=\"#222\">",
+            ML);
+    text(fp, chart->title);
+    fputs("</text>\n", fp);
+    int ticks = chart->ticks > 0 ? chart->ticks : 5;
+    for (int k = 0; k <= ticks; k++) {
+        double f = (double)k / ticks, px = ML + f * pw, py = MT + ph - f * ph;
+        fprintf(fp, "<line x1=\"%.1f\" y1=\"%d\" x2=\"%.1f\" y2=\"%.0f\" stroke=\"#e3e3e3\"/>\n", px,
+                MT, px, MT + ph);
+        fprintf(fp, "<line x1=\"%d\" y1=\"%.1f\" x2=\"%.0f\" y2=\"%.1f\" stroke=\"#e3e3e3\"/>\n", ML,
+                py, ML + pw, py);
+        fprintf(fp, "<text x=\"%.1f\" y=\"%.0f\" text-anchor=\"middle\" fill=\"#444\">%.3g</text>\n",
+                px, MT + ph + 18, x0 + f * (x1 - x0));
+        fprintf(fp, "<text x=\"%d\" y=\"%.1f\" text-anchor=\"end\" fill=\"#444\">%.3g</text>\n",
+                ML - 8, py + 4, y0 + f * (y1 - y0));
+    }
+    fprintf(fp, "<rect x=\"%d\" y=\"%d\" width=\"%.0f\" height=\"%.0f\" fill=\"none\" stroke=\"#888\"/>\n",
+            ML, MT, pw, ph);
+    fprintf(fp, "<text x=\"%.0f\" y=\"%d\" text-anchor=\"middle\" fill=\"#222\">", ML + pw / 2,
+            H - 12);
+    text(fp, chart->xlabel);
+    fprintf(fp,
+            "</text>\n<text transform=\"translate(16 %.0f) rotate(-90)\" text-anchor=\"middle\" "
+            "fill=\"#222\">",
+            MT + ph / 2);
+    text(fp, chart->ylabel);
+    fputs("</text>\n", fp);
+}
+
 int svg_plot(const char *path, const Chart *chart, const Series *series, int nseries)
 {
     if (nseries < 1) {
@@ -73,40 +106,15 @@ int svg_plot(const char *path, const Chart *chart, const Series *series, int nse
         return -1;
     }
     double pw = W - ML - MR, ph = H - MT - MB;
+    int rows = (nseries + 1) / 2, height = H + 18 * rows + 16; /* the legend below the axis label */
 #define PX(v) (ML + ((v) - x0) / (x1 - x0) * pw)
 #define PY(v) (MT + ph - ((v) - y0) / (y1 - y0) * ph)
     fprintf(fp,
             "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 %d %d\" width=\"%d\" "
             "height=\"%d\" font-family=\"sans-serif\" font-size=\"12\">\n",
-            W, H, W, H);
-    fprintf(fp, "<rect width=\"%d\" height=\"%d\" fill=\"#ffffff\"/>\n", W, H);
-    fprintf(fp, "<text x=\"%d\" y=\"26\" font-size=\"16\" font-weight=\"bold\" fill=\"#222\">",
-            ML);
-    text(fp, chart->title);
-    fputs("</text>\n", fp);
-    int ticks = chart->ticks > 0 ? chart->ticks : 5;
-    for (int k = 0; k <= ticks; k++) {
-        double f = (double)k / ticks, px = ML + f * pw, py = MT + ph - f * ph;
-        fprintf(fp, "<line x1=\"%.1f\" y1=\"%d\" x2=\"%.1f\" y2=\"%.0f\" stroke=\"#e3e3e3\"/>\n", px,
-                MT, px, MT + ph);
-        fprintf(fp, "<line x1=\"%d\" y1=\"%.1f\" x2=\"%.0f\" y2=\"%.1f\" stroke=\"#e3e3e3\"/>\n", ML,
-                py, ML + pw, py);
-        fprintf(fp, "<text x=\"%.1f\" y=\"%.0f\" text-anchor=\"middle\" fill=\"#444\">%.3g</text>\n",
-                px, MT + ph + 18, x0 + f * (x1 - x0));
-        fprintf(fp, "<text x=\"%d\" y=\"%.1f\" text-anchor=\"end\" fill=\"#444\">%.3g</text>\n",
-                ML - 8, py + 4, y0 + f * (y1 - y0));
-    }
-    fprintf(fp, "<rect x=\"%d\" y=\"%d\" width=\"%.0f\" height=\"%.0f\" fill=\"none\" stroke=\"#888\"/>\n",
-            ML, MT, pw, ph);
-    fprintf(fp, "<text x=\"%.0f\" y=\"%d\" text-anchor=\"middle\" fill=\"#222\">", ML + pw / 2,
-            H - 12);
-    text(fp, chart->xlabel);
-    fprintf(fp,
-            "</text>\n<text transform=\"translate(16 %.0f) rotate(-90)\" text-anchor=\"middle\" "
-            "fill=\"#222\">",
-            MT + ph / 2);
-    text(fp, chart->ylabel);
-    fputs("</text>\n", fp);
+            W, height, W, height);
+    fprintf(fp, "<rect width=\"%d\" height=\"%d\" fill=\"#ffffff\"/>\n", W, height);
+    axes(fp, chart, x0, x1, y0, y1);
     if (chart->vlabel && chart->vline >= x0 && chart->vline <= x1) {
         fprintf(fp,
                 "<line x1=\"%.1f\" y1=\"%d\" x2=\"%.1f\" y2=\"%.0f\" stroke=\"#666\" "
@@ -136,18 +144,18 @@ int svg_plot(const char *path, const Chart *chart, const Series *series, int nse
         }
     }
     fprintf(fp, "</g>\n");
-    /* Legend in the top-right corner on a white card. */
-    double lx = ML + pw - 230;
+    /* Legend in two columns below the plot, where it cannot cover the data. */
     fprintf(fp,
-            "<rect x=\"%.0f\" y=\"%d\" width=\"224\" height=\"%d\" fill=\"#ffffff\" "
+            "<rect x=\"%d\" y=\"%d\" width=\"%.0f\" height=\"%d\" fill=\"#ffffff\" "
             "fill-opacity=\"0.9\" stroke=\"#ccc\"/>\n",
-            lx, MT + 4, 18 * nseries + 8);
+            ML, H, pw, 18 * rows + 8);
     for (int s = 0; s < nseries; s++) {
-        double ky = MT + 16 + 18 * s;
-        if (series[s].style == SVG_DOTS) {
+        double lx = ML + s % 2 * pw / 2, ky = H + 13 + 18 * (s / 2);
+        if (series[s].style != SVG_LINE) {
             fprintf(fp, "<circle cx=\"%.0f\" cy=\"%.0f\" r=\"4\" fill=\"%s\"/>", lx + 14, ky,
                     series[s].color);
-        } else {
+        }
+        if (series[s].style != SVG_DOTS) {
             fprintf(fp,
                     "<line x1=\"%.0f\" y1=\"%.0f\" x2=\"%.0f\" y2=\"%.0f\" stroke=\"%s\" "
                     "stroke-width=\"2\"/>",
@@ -160,5 +168,39 @@ int svg_plot(const char *path, const Chart *chart, const Series *series, int nse
 #undef PX
 #undef PY
     fprintf(fp, "</svg>\n");
+    return fclose(fp) == 0 ? 0 : -1;
+}
+
+int svg_raster(const char *path, const Chart *chart, int w, int h, const unsigned char *cells,
+               const char *const *colors, int ncolors)
+{
+    FILE *fp = fopen(path, "w");
+    if (!fp) {
+        return -1;
+    }
+    fprintf(fp,
+            "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 %d %d\" width=\"%d\" "
+            "height=\"%d\" font-family=\"sans-serif\" font-size=\"12\">\n"
+            "<rect width=\"%d\" height=\"%d\" fill=\"#ffffff\"/>\n",
+            W, H, W, H, W, H);
+    axes(fp, chart, chart->xmin, chart->xmax, chart->ymin, chart->ymax);
+    fprintf(fp, "<g transform=\"translate(%d %d) scale(%.6f %.6f)\" shape-rendering=\"crispEdges\">\n",
+            ML, MT, (double)(W - ML - MR) / w, (double)(H - MT - MB) / h);
+    for (int c = 1; c <= ncolors; c++) {
+        fprintf(fp, "<path fill=\"%s\" d=\"", colors[c - 1]);
+        for (int y = 0; y < h; y++) {
+            for (int x = 0; x < w; x++) {
+                int from = x;
+                while (x < w && cells[y * w + x] == c) {
+                    x++;
+                }
+                if (x > from) { /* one rectangle for a run of cells */
+                    fprintf(fp, "M%d %dh%dv1h%dz", from, y, x - from, from - x);
+                }
+            }
+        }
+        fprintf(fp, "\"/>\n");
+    }
+    fprintf(fp, "</g>\n</svg>\n");
     return fclose(fp) == 0 ? 0 : -1;
 }

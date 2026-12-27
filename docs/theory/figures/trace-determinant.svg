@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 508" width="720" height="508" font-family="sans-serif" font-size="12">
+<rect width="720" height="508" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Type of the origin of x' = Ax, from 16 orbits each</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">-4</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">-3</text>
+<line x1="148.8" y1="44" x2="148.8" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="324.0" x2="700" y2="324.0" stroke="#e3e3e3"/>
+<text x="148.8" y="382" text-anchor="middle" fill="#444">-3</text>
+<text x="62" y="328.0" text-anchor="end" fill="#444">-2</text>
+<line x1="227.5" y1="44" x2="227.5" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="284.0" x2="700" y2="284.0" stroke="#e3e3e3"/>
+<text x="227.5" y="382" text-anchor="middle" fill="#444">-2</text>
+<text x="62" y="288.0" text-anchor="end" fill="#444">-1</text>
+<line x1="306.2" y1="44" x2="306.2" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="244.0" x2="700" y2="244.0" stroke="#e3e3e3"/>
+<text x="306.2" y="382" text-anchor="middle" fill="#444">-1</text>
+<text x="62" y="248.0" text-anchor="end" fill="#444">0</text>
+<line x1="385.0" y1="44" x2="385.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="204.0" x2="700" y2="204.0" stroke="#e3e3e3"/>
+<text x="385.0" y="382" text-anchor="middle" fill="#444">0</text>
+<text x="62" y="208.0" text-anchor="end" fill="#444">1</text>
+<line x1="463.8" y1="44" x2="463.8" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="164.0" x2="700" y2="164.0" stroke="#e3e3e3"/>
+<text x="463.8" y="382" text-anchor="middle" fill="#444">1</text>
+<text x="62" y="168.0" text-anchor="end" fill="#444">2</text>
+<line x1="542.5" y1="44" x2="542.5" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="124.0" x2="700" y2="124.0" stroke="#e3e3e3"/>
+<text x="542.5" y="382" text-anchor="middle" fill="#444">2</text>
+<text x="62" y="128.0" text-anchor="end" fill="#444">3</text>
+<line x1="621.2" y1="44" x2="621.2" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="84.0" x2="700" y2="84.0" stroke="#e3e3e3"/>
+<text x="621.2" y="382" text-anchor="middle" fill="#444">3</text>
+<text x="62" y="88.0" text-anchor="end" fill="#444">4</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">4</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">5</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">trace</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">determinant</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<polyline fill="none" stroke="#555555" stroke-width="2" points="70.0,84.0 76.3,90.3 82.6,96.5 88.9,102.6 95.2,108.6 101.5,114.4 107.8,120.1 114.1,125.7 120.4,131.1 126.7,136.4 133.0,141.6 139.3,146.7 145.6,151.6 151.9,156.4 158.2,161.1 164.5,165.6 170.8,170.0 177.1,174.3 183.4,178.5 189.7,182.5 196.0,186.4 202.3,190.2 208.6,193.8 214.9,197.3 221.2,200.7 227.5,204.0 233.8,207.1 240.1,210.1 246.4,213.0 252.7,215.8 259.0,218.4 265.3,220.9 271.6,223.3 277.9,225.5 284.2,227.6 290.5,229.6 296.8,231.5 303.1,233.2 309.4,234.8 315.7,236.3 322.0,237.6 328.3,238.8 334.6,239.9 340.9,240.9 347.2,241.7 353.5,242.4 359.8,243.0 366.1,243.4 372.4,243.7 378.7,243.9 385.0,244.0 391.3,243.9 397.6,243.7 403.9,243.4 410.2,243.0 416.5,242.4 422.8,241.7 429.1,240.9 435.4,239.9 441.7,238.8 448.0,237.6 454.3,236.3 460.6,234.8 466.9,233.2 473.2,231.5 479.5,229.6 485.8,227.6 492.1,225.5 498.4,223.3 504.7,220.9 511.0,218.4 517.3,215.8 523.6,213.0 529.9,210.1 536.2,207.1 542.5,204.0 548.8,200.7 555.1,197.3 561.4,193.8 567.7,190.2 574.0,186.4 580.3,182.5 586.6,178.5 592.9,174.3 599.2,170.0 605.5,165.6 611.8,161.1 618.1,156.4 624.4,151.6 630.7,146.7 637.0,141.6 643.3,136.4 649.6,131.1 655.9,125.7 662.2,120.1 668.5,114.4 674.8,108.6 681.1,102.6 687.4,96.5 693.7,90.3 700.0,84.0 "/>
+<circle cx="148.8" cy="324.0" r="3.5" fill="#ff7f0e"/>
+<circle cx="148.8" cy="284.0" r="3.5" fill="#ff7f0e"/>
+<circle cx="227.5" cy="324.0" r="3.5" fill="#ff7f0e"/>
+<circle cx="227.5" cy="284.0" r="3.5" fill="#ff7f0e"/>
+<circle cx="306.2" cy="324.0" r="3.5" fill="#ff7f0e"/>
+<circle cx="306.2" cy="284.0" r="3.5" fill="#ff7f0e"/>
+<circle cx="385.0" cy="324.0" r="3.5" fill="#ff7f0e"/>
+<circle cx="385.0" cy="284.0" r="3.5" fill="#ff7f0e"/>
+<circle cx="463.8" cy="324.0" r="3.5" fill="#ff7f0e"/>
+<circle cx="463.8" cy="284.0" r="3.5" fill="#ff7f0e"/>
+<circle cx="542.5" cy="324.0" r="3.5" fill="#ff7f0e"/>
+<circle cx="542.5" cy="284.0" r="3.5" fill="#ff7f0e"/>
+<circle cx="621.2" cy="324.0" r="3.5" fill="#ff7f0e"/>
+<circle cx="621.2" cy="284.0" r="3.5" fill="#ff7f0e"/>
+<circle cx="148.8" cy="224.0" r="3.5" fill="#1f77b4"/>
+<circle cx="148.8" cy="204.0" r="3.5" fill="#1f77b4"/>
+<circle cx="148.8" cy="154.0" r="3.5" fill="#1f77b4"/>
+<circle cx="227.5" cy="224.0" r="3.5" fill="#1f77b4"/>
+<circle cx="227.5" cy="204.0" r="3.5" fill="#1f77b4"/>
+<circle cx="542.5" cy="224.0" r="3.5" fill="#d62728"/>
+<circle cx="542.5" cy="204.0" r="3.5" fill="#d62728"/>
+<circle cx="621.2" cy="224.0" r="3.5" fill="#d62728"/>
+<circle cx="621.2" cy="204.0" r="3.5" fill="#d62728"/>
+<circle cx="621.2" cy="154.0" r="3.5" fill="#d62728"/>
+<circle cx="148.8" cy="84.0" r="3.5" fill="#17becf"/>
+<circle cx="227.5" cy="154.0" r="3.5" fill="#17becf"/>
+<circle cx="227.5" cy="84.0" r="3.5" fill="#17becf"/>
+<circle cx="306.2" cy="224.0" r="3.5" fill="#17becf"/>
+<circle cx="306.2" cy="204.0" r="3.5" fill="#17becf"/>
+<circle cx="306.2" cy="154.0" r="3.5" fill="#17becf"/>
+<circle cx="306.2" cy="84.0" r="3.5" fill="#17becf"/>
+<circle cx="463.8" cy="224.0" r="3.5" fill="#e377c2"/>
+<circle cx="463.8" cy="204.0" r="3.5" fill="#e377c2"/>
+<circle cx="463.8" cy="154.0" r="3.5" fill="#e377c2"/>
+<circle cx="463.8" cy="84.0" r="3.5" fill="#e377c2"/>
+<circle cx="542.5" cy="154.0" r="3.5" fill="#e377c2"/>
+<circle cx="542.5" cy="84.0" r="3.5" fill="#e377c2"/>
+<circle cx="621.2" cy="84.0" r="3.5" fill="#e377c2"/>
+<circle cx="385.0" cy="224.0" r="3.5" fill="#2ca02c"/>
+<circle cx="385.0" cy="204.0" r="3.5" fill="#2ca02c"/>
+<circle cx="385.0" cy="154.0" r="3.5" fill="#2ca02c"/>
+<circle cx="385.0" cy="84.0" r="3.5" fill="#2ca02c"/>
+</g>
+<rect x="70" y="420" width="630" height="80" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<line x1="76" y1="433" x2="92" y2="433" stroke="#555555" stroke-width="2"/><text x="98" y="437" fill="#222">determinant = trace^2 / 4</text>
+<circle cx="399" cy="433" r="4" fill="#ff7f0e"/><text x="413" y="437" fill="#222">saddle</text>
+<circle cx="84" cy="451" r="4" fill="#1f77b4"/><text x="98" y="455" fill="#222">stable node</text>
+<circle cx="399" cy="451" r="4" fill="#d62728"/><text x="413" y="455" fill="#222">unstable node</text>
+<circle cx="84" cy="469" r="4" fill="#17becf"/><text x="98" y="473" fill="#222">stable spiral</text>
+<circle cx="399" cy="469" r="4" fill="#e377c2"/><text x="413" y="473" fill="#222">unstable spiral</text>
+<circle cx="84" cy="487" r="4" fill="#2ca02c"/><text x="98" y="491" fill="#222">centre</text>
+</svg>

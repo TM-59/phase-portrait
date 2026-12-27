@@ -34,6 +34,12 @@ static int checks, failures;
         CHECK(g_ <= l_);                                                                           \
     } while (0)
 
+/* The larger of m and d, and NaN when either is NaN (fmax would drop it and let a NaN pass). */
+static inline double worse(double m, double d)
+{
+    return (isnan(m) || isnan(d)) ? NAN : (d <= m ? m : d);
+}
+
 #define RUN(test)                                                                                  \
     do {                                                                                           \
         printf("%s\n", #test);                                                                     \

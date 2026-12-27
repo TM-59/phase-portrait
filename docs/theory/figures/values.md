@@ -42,3 +42,100 @@ Square wave with jump 2 at x = 0; integrals by the three-point Gauss-Legendre ru
 | gibbs | n = 100 | overshoot 0.089494038950 (limit 0.089489872236), excess 4.167e-06, 24 n^2 excess 1.000011, peak at x = 0.015707963294 (pi / (2n) = 0.015707963268) |
 | gibbs | n = 1000 | overshoot 0.089489913903 (limit 0.089489872236), excess 4.167e-08, 24 n^2 excess 1.000000, peak at x = 0.001570796382 (pi / (2n) = 0.001570796327) |
 | gibbs | n = 10000 | overshoot 0.089489872653 (limit 0.089489872236), excess 4.167e-10, 24 n^2 excess 1.000004, peak at x = 0.000157079634 (pi / (2n) = 0.000157079633) |
+| picard error | n = 0 | largest error on [0, 1] 1.718e+00, 1 / n! = 1.000e+00 |
+| picard error | n = 1 | largest error on [0, 1] 7.183e-01, 1 / n! = 1.000e+00 |
+| picard error | n = 2 | largest error on [0, 1] 2.183e-01, 1 / n! = 5.000e-01 |
+| picard error | n = 3 | largest error on [0, 1] 5.162e-02, 1 / n! = 1.667e-01 |
+| picard error | n = 4 | largest error on [0, 1] 9.948e-03, 1 / n! = 4.167e-02 |
+| picard error | n = 5 | largest error on [0, 1] 1.615e-03, 1 / n! = 8.333e-03 |
+| picard error | n = 6 | largest error on [0, 1] 2.263e-04, 1 / n! = 1.389e-03 |
+| picard error | n = 7 | largest error on [0, 1] 2.786e-05, 1 / n! = 1.984e-04 |
+| picard error | n = 8 | largest error on [0, 1] 3.059e-06, 1 / n! = 2.480e-05 |
+| picard error | n = 9 | largest error on [0, 1] 3.029e-07, 1 / n! = 2.756e-06 |
+| picard error | n = 10 | largest error on [0, 1] 2.731e-08, 1 / n! = 2.756e-07 |
+| picard error | n = 11 | largest error on [0, 1] 2.261e-09, 1 / n! = 2.505e-08 |
+| picard error | n = 12 | largest error on [0, 1] 1.729e-10, 1 / n! = 2.088e-09 |
+| picard error | n = 13 | largest error on [0, 1] 1.229e-11, 1 / n! = 1.606e-10 |
+| picard error | n = 14 | largest error on [0, 1] 8.149e-13, 1 / n! = 1.147e-11 |
+| picard error | n = 15 | largest error on [0, 1] 5.018e-14, 1 / n! = 7.647e-13 |
+| picard error | n = 16 | largest error on [0, 1] 2.665e-15, 1 / n! = 4.779e-14 |
+| picard error | n = 17 | largest error on [0, 1] 8.882e-16, 1 / n! = 2.811e-15 |
+| picard error | n = 18 | largest error on [0, 1] 8.882e-16, 1 / n! = 1.562e-16 |
+| picard error | n = 19 | largest error on [0, 1] 8.882e-16, 1 / n! = 8.221e-18 |
+| picard error | n = 20 | largest error on [0, 1] 8.882e-16, 1 / n! = 4.110e-19 |
+| trace-determinant | trace -3, determinant -2 | eigenvalues 0.561553 +0.000000i, -3.561553 +0.000000i; orbits: saddle |
+| trace-determinant | trace -3, determinant -1 | eigenvalues 0.302776 +0.000000i, -3.302776 +0.000000i; orbits: saddle |
+| trace-determinant | trace -3, determinant 0.5 | eigenvalues -0.177124 +0.000000i, -2.822876 +0.000000i; orbits: stable node |
+| trace-determinant | trace -3, determinant 1 | eigenvalues -0.381966 +0.000000i, -2.618034 +0.000000i; orbits: stable node |
+| trace-determinant | trace -3, determinant 2.25 | eigenvalues -1.500000 +0.000000i, -1.500000 +0.000000i; orbits: stable node |
+| trace-determinant | trace -3, determinant 4 | eigenvalues -1.500000 +1.322876i, -1.500000 -1.322876i; orbits: stable spiral |
+| trace-determinant | trace -2, determinant -2 | eigenvalues 0.732051 +0.000000i, -2.732051 +0.000000i; orbits: saddle |
+| trace-determinant | trace -2, determinant -1 | eigenvalues 0.414214 +0.000000i, -2.414214 +0.000000i; orbits: saddle |
+| trace-determinant | trace -2, determinant 0.5 | eigenvalues -0.292893 +0.000000i, -1.707107 +0.000000i; orbits: stable node |
+| trace-determinant | trace -2, determinant 1 | eigenvalues -1.000000 +0.000000i, -1.000000 +0.000000i; orbits: stable node |
+| trace-determinant | trace -2, determinant 2.25 | eigenvalues -1.000000 +1.118034i, -1.000000 -1.118034i; orbits: stable spiral |
+| trace-determinant | trace -2, determinant 4 | eigenvalues -1.000000 +1.732051i, -1.000000 -1.732051i; orbits: stable spiral |
+| trace-determinant | trace -1, determinant -2 | eigenvalues 1.000000 +0.000000i, -2.000000 +0.000000i; orbits: saddle |
+| trace-determinant | trace -1, determinant -1 | eigenvalues 0.618034 +0.000000i, -1.618034 +0.000000i; orbits: saddle |
+| trace-determinant | trace -1, determinant 0.5 | eigenvalues -0.500000 +0.500000i, -0.500000 -0.500000i; orbits: stable spiral |
+| trace-determinant | trace -1, determinant 1 | eigenvalues -0.500000 +0.866025i, -0.500000 -0.866025i; orbits: stable spiral |
+| trace-determinant | trace -1, determinant 2.25 | eigenvalues -0.500000 +1.414214i, -0.500000 -1.414214i; orbits: stable spiral |
+| trace-determinant | trace -1, determinant 4 | eigenvalues -0.500000 +1.936492i, -0.500000 -1.936492i; orbits: stable spiral |
+| trace-determinant | trace 0, determinant -2 | eigenvalues 1.414214 +0.000000i, -1.414214 +0.000000i; orbits: saddle |
+| trace-determinant | trace 0, determinant -1 | eigenvalues 1.000000 +0.000000i, -1.000000 +0.000000i; orbits: saddle |
+| trace-determinant | trace 0, determinant 0.5 | eigenvalues 0.000000 +0.707107i, 0.000000 -0.707107i; orbits: centre |
+| trace-determinant | trace 0, determinant 1 | eigenvalues 0.000000 +1.000000i, 0.000000 -1.000000i; orbits: centre |
+| trace-determinant | trace 0, determinant 2.25 | eigenvalues 0.000000 +1.500000i, 0.000000 -1.500000i; orbits: centre |
+| trace-determinant | trace 0, determinant 4 | eigenvalues 0.000000 +2.000000i, 0.000000 -2.000000i; orbits: centre |
+| trace-determinant | trace 1, determinant -2 | eigenvalues 2.000000 +0.000000i, -1.000000 +0.000000i; orbits: saddle |
+| trace-determinant | trace 1, determinant -1 | eigenvalues 1.618034 +0.000000i, -0.618034 +0.000000i; orbits: saddle |
+| trace-determinant | trace 1, determinant 0.5 | eigenvalues 0.500000 +0.500000i, 0.500000 -0.500000i; orbits: unstable spiral |
+| trace-determinant | trace 1, determinant 1 | eigenvalues 0.500000 +0.866025i, 0.500000 -0.866025i; orbits: unstable spiral |
+| trace-determinant | trace 1, determinant 2.25 | eigenvalues 0.500000 +1.414214i, 0.500000 -1.414214i; orbits: unstable spiral |
+| trace-determinant | trace 1, determinant 4 | eigenvalues 0.500000 +1.936492i, 0.500000 -1.936492i; orbits: unstable spiral |
+| trace-determinant | trace 2, determinant -2 | eigenvalues 2.732051 +0.000000i, -0.732051 +0.000000i; orbits: saddle |
+| trace-determinant | trace 2, determinant -1 | eigenvalues 2.414214 +0.000000i, -0.414214 +0.000000i; orbits: saddle |
+| trace-determinant | trace 2, determinant 0.5 | eigenvalues 1.707107 +0.000000i, 0.292893 +0.000000i; orbits: unstable node |
+| trace-determinant | trace 2, determinant 1 | eigenvalues 1.000000 +0.000000i, 1.000000 +0.000000i; orbits: unstable node |
+| trace-determinant | trace 2, determinant 2.25 | eigenvalues 1.000000 +1.118034i, 1.000000 -1.118034i; orbits: unstable spiral |
+| trace-determinant | trace 2, determinant 4 | eigenvalues 1.000000 +1.732051i, 1.000000 -1.732051i; orbits: unstable spiral |
+| trace-determinant | trace 3, determinant -2 | eigenvalues 3.561553 +0.000000i, -0.561553 +0.000000i; orbits: saddle |
+| trace-determinant | trace 3, determinant -1 | eigenvalues 3.302776 +0.000000i, -0.302776 +0.000000i; orbits: saddle |
+| trace-determinant | trace 3, determinant 0.5 | eigenvalues 2.822876 +0.000000i, 0.177124 +0.000000i; orbits: unstable node |
+| trace-determinant | trace 3, determinant 1 | eigenvalues 2.618034 +0.000000i, 0.381966 +0.000000i; orbits: unstable node |
+| trace-determinant | trace 3, determinant 2.25 | eigenvalues 1.500000 +0.000000i, 1.500000 +0.000000i; orbits: unstable node |
+| trace-determinant | trace 3, determinant 4 | eigenvalues 1.500000 +1.322876i, 1.500000 -1.322876i; orbits: unstable spiral |
+| centre | a = -1 | r(40) = 0.074535599, formula 0.074535599 |
+| centre | a = 0 | r(40) = 0.100000000, formula 0.100000000 |
+| centre | a = 1 | r(40) = 0.223606797, formula 0.223606798 |
+| lorenz exponent | from (1, 1, 1), T = 10000 | exponents 0.90543, -0.00030, -14.57180, sum -13.666667 (-41/3 = -13.666667) |
+| lorenz exponent | from (-5, 3, 20), T = 10000 | exponents 0.90436, 0.00125, -14.57227, sum -13.666667 (-41/3 = -13.666667) |
+| lorenz exponent | from (0.1, -8, 35), T = 10000 | exponents 0.90655, 0.00060, -14.57382, sum -13.666667 (-41/3 = -13.666667) |
+| feigenbaum | r x (1 - x), n = 2 | r_n = 3.44948974278318, delta_n = 4.751446218 |
+| feigenbaum | r x (1 - x), n = 3 | r_n = 3.54409035955192, delta_n = 4.656251018 |
+| feigenbaum | r x (1 - x), n = 4 | r_n = 3.56440726609543, delta_n = 4.668242236 |
+| feigenbaum | r x (1 - x), n = 5 | r_n = 3.56875941954383, delta_n = 4.668739469 |
+| feigenbaum | r x (1 - x), n = 6 | r_n = 3.56969160980140, delta_n = 4.669132151 |
+| feigenbaum | r x (1 - x), n = 7 | r_n = 3.56989125937812, delta_n = 4.669183004 |
+| feigenbaum | r x (1 - x), n = 8 | r_n = 3.56993401837398, delta_n = 4.669198082 |
+| feigenbaum | r x (1 - x), n = 9 | r_n = 3.56994317604840, delta_n = 4.669200804 |
+| feigenbaum | r x (1 - x), n = 10 | r_n = 3.56994513734217, delta_n = 4.669201553 |
+| feigenbaum | r sin(pi x), n = 2 | r_n = 0.83326635374569, delta_n = 4.470898651 |
+| feigenbaum | r sin(pi x), n = 3 | r_n = 0.85860905990212, delta_n = 4.628708562 |
+| feigenbaum | r sin(pi x), n = 4 | r_n = 0.86408417370872, delta_n = 4.660516215 |
+| feigenbaum | r sin(pi x), n = 5 | r_n = 0.86525896069663, delta_n = 4.667351596 |
+| feigenbaum | r sin(pi x), n = 6 | r_n = 0.86551066382286, delta_n = 4.668804534 |
+| feigenbaum | r sin(pi x), n = 7 | r_n = 0.86556457550933, delta_n = 4.669116692 |
+| feigenbaum | r sin(pi x), n = 8 | r_n = 0.86557612195163, delta_n = 4.669183409 |
+| feigenbaum | r sin(pi x), n = 9 | r_n = 0.86557859485563, delta_n = 4.669197711 |
+| feigenbaum | r sin(pi x), n = 10 | r_n = 0.86557912447638, delta_n = 4.669200814 |
+| logistic exponent | r = 4 | 0.693110564 (ln 2 = 0.693147181) |
+| mandelbrot area | n = 32, 1024 steps, 16 grids | 1.501083, standard error 1.1e-02, late 5.7e-03, stated error 3.8e-02, distance from 1.5065918849 5.5e-03 |
+| mandelbrot area | n = 64, 2048 steps, 16 grids | 1.510429, standard error 5.5e-03, late 2.1e-03, stated error 1.9e-02, distance from 1.5065918849 3.8e-03 |
+| mandelbrot area | n = 128, 4096 steps, 16 grids | 1.507783, standard error 3.0e-03, late 9.8e-04, stated error 9.9e-03, distance from 1.5065918849 1.2e-03 |
+| mandelbrot area | n = 256, 8192 steps, 16 grids | 1.506895, standard error 1.1e-03, late 3.6e-04, stated error 3.8e-03, distance from 1.5065918849 3.0e-04 |
+| mandelbrot area | n = 512, 16384 steps, 16 grids | 1.506595, standard error 5.7e-04, late 2.1e-04, stated error 1.9e-03, distance from 1.5065918849 3.4e-06 |
+| mandelbrot area | n = 1024, 32768 steps, 16 grids | 1.506655, standard error 2.7e-04, late 1.1e-04, stated error 9.2e-04, distance from 1.5065918849 6.3e-05 |
+| mandelbrot bound | 8 coefficients | area <= 2.443702 |
+| mandelbrot bound | 128 coefficients | area <= 2.027808 |
+| mandelbrot bound | 2048 coefficients | area <= 1.854613 |
