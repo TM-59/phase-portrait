@@ -15,5 +15,6 @@ int figs_picard(void);
 int figs_stability(void);
 int figs_lorenz(void);
 int figs_doubling(void);
+int figs_mandelbrot(void);
 
 #endif

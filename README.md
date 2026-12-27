@@ -88,11 +88,27 @@ Repeating $x \mapsto rx(1 - x)$ gives cycles of period 1, 2, 4, 8, … as $r$ gr
 | $\delta_{10}$ of $r\sin\pi x$ | 4.66920081 | 4.66920161 (OEIS A006890) | $1 \times 10^{-6}$ (relative) |
 | Lyapunov exponent at $r = 4$, $10^6$ steps | 0.69314704 | $\ln 2 = 0.69314718$ | $1 \times 10^{-3}$ (relative) |
 
+### The Mandelbrot set and its area
+
+The points $c$ for which $z \mapsto z^2 + c$ keeps the orbit of 0 bounded. Its two largest parts have the areas $3\pi/8$ and $\pi/16$; the whole area is known only by counting, and the program states the error of its count ([src/mandelbrot.c](src/mandelbrot.c), theory in [docs/theory/06-mandelbrot.md](docs/theory/06-mandelbrot.md)).
+
+![The Mandelbrot set](docs/theory/figures/mandelbrot.svg)
+
+Grids of $n \times n$ points on the upper half, 16 for each $n$, against $1.5065918849 \pm 0.0000000028$ (Förstemann 2012):
+
+| Check | Measured | Stated error | Distance from the reference |
+|---|---|---|---|
+| Area, $n = 64$ | 1.510429 | 0.0186 | 0.0038 |
+| Area, $n = 256$ | 1.506895 | 0.0038 | 0.0003 |
+| Area, $n = 1024$ | 1.506655 | 0.0009 | 0.00006 |
+
+Beside $-\frac34$ the number of steps to leave counts $\pi$: at $-\frac34 + 10^{-6}i$ it is 3141593.
+
 ## Running
 
 ```sh
 make               # build the tests and the figure generator
-make test          # the models against theory (under a second)
+make test          # the models against theory (a few seconds)
 make check         # build, tests and the theory handbook check
 make theory-figs   # regenerate docs/theory/figures and values.md
 make theory-check  # docs/theory against the code
@@ -102,7 +118,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Analysis and differential equations: Mandelbrot set and its area estimate, Residue theorem for real integrals, Conformal maps preserve angles, Heat equation and the maximum principle.
+Analysis and differential equations: Residue theorem for real integrals, Conformal maps preserve angles, Heat equation and the maximum principle.
 
 ## License
 

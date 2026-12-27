@@ -168,7 +168,8 @@ int main(int argc, char **argv)
               figs_picard() |
               figs_stability() |
               figs_lorenz() |
-              figs_doubling();
+              figs_doubling() |
+              figs_mandelbrot();
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");
         return 1;
