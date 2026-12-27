@@ -11,6 +11,7 @@ Why the program is correct, from the repository alone: every theorem the code re
 1. [Fourier series and the Gibbs phenomenon](01-fourier-gibbs.md) — the coefficients of the square wave, Parseval's identity and the mean-square error, the Gibbs overshoot
 2. [Picard iteration and the existence of solutions](02-picard.md) — convergence like a factorial, the guaranteed interval, two limits without a Lipschitz condition
 3. [Linear stability of fixed points](03-linear-stability.md) — the six types in the trace–determinant plane, the linear part of a nonlinear system, the undecided centre
+4. [The Lorenz system and its largest Lyapunov exponent](04-lorenz.md) — shrinking volumes, the three exponents, the separation of neighbouring orbits
 
 ## How the pieces depend on each other
 
@@ -22,6 +23,9 @@ flowchart TD
     S04 --> S06["S06 without a Lipschitz constant the start decides the limit"]
     S07["S07 trace and determinant give the type of the origin"] --> S08["S08 the Jacobian decides when no eigenvalue is on the imaginary axis"]
     S07 --> S09["S09 a centre of the linear part decides nothing"]
+    S08 --> S10["S10 Lorenz: volumes shrink, the fixed points are unstable for rho > 470/19"]
+    S10 --> S11["S11 Lyapunov exponents 0.906, 0, -14.572 with the sum -41/3"]
+    S11 --> S12["S12 neighbours separate at the rate of the largest exponent"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -37,6 +41,9 @@ flowchart TD
 | S07 | The eigenvalues $\frac{\tau}{2} \pm \sqrt{\frac{\tau^2}{4} - \Delta}$ of $A$ make the origin of $x' = Ax$ a saddle, a node, a spiral or a centre | [3](03-linear-stability.md) | `figures/trace-determinant.svg` | `src/stability.c#eigen2`, `src/stability.c#classify_linear`, `src/stability.c#linear_field`, `src/stability.c#plane_step`, `src/stability.c#watch_fixed_point` | `tests/test_stability.c#test_orbits_match_the_type_of_every_eigenvalue_case`, `tests/test_stability.c#test_zero_eigenvalue_is_undecided`, `tests/test_stability.c#test_linear_orbits_are_exponentials` |
 | S08 | When no eigenvalue of the Jacobian has real part 0, the orbits near a fixed point behave like those of the linear part, at the rates of its eigenvalues | [3](03-linear-stability.md) | `figures/pendulum.svg` | `src/stability.c#jacobian2`, `src/stability.c#watch_fixed_point` | `tests/test_stability.c#test_nonlinear_fixed_points_have_the_type_of_the_jacobian`, `tests/test_stability.c#test_rates_near_a_fixed_point_are_the_eigenvalues` |
 | S09 | $x' = -y + axr^2$, $y' = x + ayr^2$ has a centre as linear part for every $a$, but $r(t) = r_0/\sqrt{1 - 2ar_0^2t}$ | [3](03-linear-stability.md) | `figures/centre.svg` | `src/stability.c#classify_linear`, `src/stability.c#watch_fixed_point` | `tests/test_stability.c#test_a_centre_does_not_decide` |
+| S10 | The Lorenz flow shrinks volumes at the constant rate $\sigma + 1 + \beta$; its fixed points $C_\pm$ lose stability at $\rho_H = \sigma(\sigma + \beta + 3)/(\sigma - \beta - 1) = 470/19$ | [4](04-lorenz.md) | `figures/lorenz-attractor.svg` | `src/lorenz.c#lorenz_step`, `src/lorenz.c#lorenz_critical_rho` | `tests/test_lorenz.c#test_volume_shrinks_at_the_constant_rate`, `tests/test_lorenz.c#test_fixed_points_lose_stability_at_the_critical_rho` |
+| S11 | For $\sigma = 10$, $\rho = 28$, $\beta = 8/3$ the Lyapunov exponents are $0.90566$, $0$ and $-14.57233$, with the sum $-(\sigma + 1 + \beta)$ | [4](04-lorenz.md) | `figures/lorenz-exponent.svg` | `src/lorenz.c#lorenz_exponents` | `tests/test_lorenz.c#test_largest_exponent`, `tests/test_lorenz.c#test_exponent_is_negative_without_chaos` |
+| S12 | Neighbouring orbits need the mean time $\ln(d_2/d_1)/\lambda_1$ to separate from $d_1$ to $d_2$ | [4](04-lorenz.md) | `figures/lorenz-separation.svg` | `src/lorenz.c#lorenz_separation_time` | `tests/test_lorenz.c#test_neighbours_separate_at_the_largest_exponent` |
 
 ## Checks and tolerances
 
@@ -60,6 +67,11 @@ The square wave is $f(x) = -1$ on $(-\pi, 0)$, $f(x) = 1$ on $(0, \pi)$ and $f =
 | `test_nonlinear_fixed_points_have_the_type_of_the_jacobian` | Jacobians of the pendulum and van der Pol's oscillator at four fixed points; the types from them and from the orbits | $1 \times 10^{-9}$; exact |
 | `test_rates_near_a_fixed_point_are_the_eigenvalues` | frequency and decay of a small swing of the pendulum against $\sqrt{1 - c^2/4}$ and $-c/2$; the rates along the eigenvectors at the top against $-c/2 \pm \sqrt{1 + c^2/4}$ | $1 \times 10^{-5}$; $1 \times 10^{-6}$ (relative) |
 | `test_a_centre_does_not_decide` | for $a = -1, 0, 1$ the linear part against a centre, the orbits against stable spiral, centre, unstable spiral, and $r(40)$ against the formula | exact; $1 \times 10^{-8}$ (relative) |
+| `test_volume_shrinks_at_the_constant_rate` | the logarithm of the determinant of three tangent vectors at time 1 against $-41/3$ | $1 \times 10^{-4}$ (relative) |
+| `test_fixed_points_lose_stability_at_the_critical_rho` | $\rho_H$ against $470/19$ and the Routh–Hurwitz equality; the step at $C_+$; the distance from $C_+$ over 90 time units for $\rho = 24$ and $\rho = 25.5$ | $1 \times 10^{-14}$ (relative); $1 \times 10^{-13}$; falls and grows by a factor $\ge 2$ |
+| `test_largest_exponent` | three starts, $T = 10^4$: $\lambda_1$ against 0.906, $\lambda_2$ against 0, $\lambda_3$ against $-14.57233$, the sum against $-41/3$; the mean $\lambda_1$ against 0.90566 | 2 %; 0.01; 0.2 %; $1 \times 10^{-4}$ (relative); 1 % |
+| `test_exponent_is_negative_without_chaos` | for $\rho = 10$ the first and last exponent against the real parts of the eigenvalues at $C_\pm$ | $5 \times 10^{-3}$ (relative) |
+| `test_neighbours_separate_at_the_largest_exponent` | $\ln 10^5$ over the mean time from $10^{-8}$ to $10^{-3}$ for 190 pairs of orbits against 0.90566 | 10 % |
 | `test_worse_keeps_nan` | the helper `worse` that folds the largest error: `worse(NaN, 1)` and `worse(1, NaN)` are NaN, so an error seeded with NaN for a refused call stays NaN; `worse(1, 2)` and `worse(2, 1)` are 2 | exact |
 
 ## Public functions that state no law
