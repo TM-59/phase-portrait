@@ -4,7 +4,7 @@ LDLIBS  += -lm
 PYTHON  ?= python3
 
 # Each model is src/<model>.c with tests/test_<model>.c.
-MODELS  := fourier
+MODELS  := fourier picard
 SRC     := $(MODELS:%=src/%.c)
 TESTS   := $(MODELS:%=test_%)
 HEADERS := $(wildcard src/*.h)
