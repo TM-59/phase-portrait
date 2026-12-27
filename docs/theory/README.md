@@ -12,6 +12,7 @@ Why the program is correct, from the repository alone: every theorem the code re
 2. [Picard iteration and the existence of solutions](02-picard.md) — convergence like a factorial, the guaranteed interval, two limits without a Lipschitz condition
 3. [Linear stability of fixed points](03-linear-stability.md) — the six types in the trace–determinant plane, the linear part of a nonlinear system, the undecided centre
 4. [The Lorenz system and its largest Lyapunov exponent](04-lorenz.md) — shrinking volumes, the three exponents, the separation of neighbouring orbits
+5. [The logistic map and the Feigenbaum constant](05-period-doubling.md) — cycles of period $2^n$, the universal ratio of the intervals, the Lyapunov exponent of a map
 
 ## How the pieces depend on each other
 
@@ -26,6 +27,9 @@ flowchart TD
     S08 --> S10["S10 Lorenz: volumes shrink, the fixed points are unstable for rho > 470/19"]
     S10 --> S11["S11 Lyapunov exponents 0.906, 0, -14.572 with the sum -41/3"]
     S11 --> S12["S12 neighbours separate at the rate of the largest exponent"]
+    S13["S13 a cycle doubles its period when its multiplier passes -1"] --> S14["S14 the intervals shrink by 4.669..., for every quadratic maximum"]
+    S13 --> S15["S15 Lyapunov exponent: ln 2 at r = 4, negative on stable cycles"]
+    S11 -.-> S15
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -44,6 +48,9 @@ flowchart TD
 | S10 | The Lorenz flow shrinks volumes at the constant rate $\sigma + 1 + \beta$; its fixed points $C_\pm$ lose stability at $\rho_H = \sigma(\sigma + \beta + 3)/(\sigma - \beta - 1) = 470/19$ | [4](04-lorenz.md) | `figures/lorenz-attractor.svg` | `src/lorenz.c#lorenz_step`, `src/lorenz.c#lorenz_critical_rho` | `tests/test_lorenz.c#test_volume_shrinks_at_the_constant_rate`, `tests/test_lorenz.c#test_fixed_points_lose_stability_at_the_critical_rho` |
 | S11 | For $\sigma = 10$, $\rho = 28$, $\beta = 8/3$ the Lyapunov exponents are $0.90566$, $0$ and $-14.57233$, with the sum $-(\sigma + 1 + \beta)$ | [4](04-lorenz.md) | `figures/lorenz-exponent.svg` | `src/lorenz.c#lorenz_exponents` | `tests/test_lorenz.c#test_largest_exponent`, `tests/test_lorenz.c#test_exponent_is_negative_without_chaos` |
 | S12 | Neighbouring orbits need the mean time $\ln(d_2/d_1)/\lambda_1$ to separate from $d_1$ to $d_2$ | [4](04-lorenz.md) | `figures/lorenz-separation.svg` | `src/lorenz.c#lorenz_separation_time` | `tests/test_lorenz.c#test_neighbours_separate_at_the_largest_exponent` |
+| S13 | A cycle whose multiplier passes $-1$ gives way to one of twice the period; for $rx(1 - x)$ this happens at $r_1 = 3$, $r_2 = 1 + \sqrt 6$, $r_3 = 3.54409\ldots$ | [5](05-period-doubling.md) | `figures/logistic-attractor.svg` | `src/doubling.c#logistic_map`, `src/doubling.c#sine_map`, `src/doubling.c#cycle_solve`, `src/doubling.c#period_doubling`, `src/doubling.c#attractor_period` | `tests/test_doubling.c#test_first_bifurcations_are_known_exactly`, `tests/test_doubling.c#test_attractor_has_the_period_between_the_bifurcations` |
+| S14 | $(r_n - r_{n-1})/(r_{n+1} - r_n) \to \delta = 4.669201\ldots$ for every family with a quadratic maximum | [5](05-period-doubling.md) | `figures/feigenbaum.svg` | `src/doubling.c#period_doubling` | `tests/test_doubling.c#test_ratios_tend_to_feigenbaums_constant`, `tests/test_doubling.c#test_bifurcations_accumulate` |
+| S15 | The Lyapunov exponent of the logistic map is $\ln 2$ at $r = 4$ and $\frac1p\ln\lvert m \rvert$ on a stable cycle | [5](05-period-doubling.md) | `figures/logistic-lyapunov.svg` | `src/doubling.c#map_lyapunov` | `tests/test_doubling.c#test_lyapunov_exponent` |
 
 ## Checks and tolerances
 
@@ -72,6 +79,11 @@ The square wave is $f(x) = -1$ on $(-\pi, 0)$, $f(x) = 1$ on $(0, \pi)$ and $f =
 | `test_largest_exponent` | three starts, $T = 10^4$: $\lambda_1$ against 0.906, $\lambda_2$ against 0, $\lambda_3$ against $-14.57233$, the sum against $-41/3$; the mean $\lambda_1$ against 0.90566 | 2 %; 0.01; 0.2 %; $1 \times 10^{-4}$ (relative); 1 % |
 | `test_exponent_is_negative_without_chaos` | for $\rho = 10$ the first and last exponent against the real parts of the eigenvalues at $C_\pm$ | $5 \times 10^{-3}$ (relative) |
 | `test_neighbours_separate_at_the_largest_exponent` | $\ln 10^5$ over the mean time from $10^{-8}$ to $10^{-3}$ for 190 pairs of orbits against 0.90566 | 10 % |
+| `test_first_bifurcations_are_known_exactly` | $r_1, r_2, r_3$ of the logistic map against 3, $1 + \sqrt 6$ and OEIS A086181; a fixed point with multiplier $-0.9$; the superstable cycle of period 2 against $1 + \sqrt 5$ | $1 \times 10^{-12}$ (relative) |
+| `test_attractor_has_the_period_between_the_bifurcations` | the period of the attractor in the middle of six intervals against $2^n$; period 3 at $r = 3.83$; none near $r = 4$ | exact |
+| `test_ratios_tend_to_feigenbaums_constant` | $\delta_n$ against 4.669 for the logistic map ($n \ge 2$) and the sine map ($n \ge 3$); $\delta_9$ against OEIS A006890 | 0.5 %; $1 \times 10^{-6}$ (relative) |
+| `test_bifurcations_accumulate` | $r_{11}$ plus the rest of the geometric series against OEIS A098587 | $1 \times 10^{-10}$ (relative) |
+| `test_lyapunov_exponent` | $\lambda$ at $r = 4$ against $\ln 2$, at $r = 3.2$ and $r = 2.5$ against the multipliers, its sign at $r = 3.83$ and $r = 3.9$ | $1 \times 10^{-3}$; $1 \times 10^{-9}$ (relative); exact |
 | `test_worse_keeps_nan` | the helper `worse` that folds the largest error: `worse(NaN, 1)` and `worse(1, NaN)` are NaN, so an error seeded with NaN for a refused call stays NaN; `worse(1, 2)` and `worse(2, 1)` are 2 | exact |
 
 ## Public functions that state no law
