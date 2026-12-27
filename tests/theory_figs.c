@@ -1,8 +1,9 @@
 /* Regenerates the figures of docs/theory and the measured values quoted there:
  *   ./theory_figs docs/theory/figures
- * Every curve is computed by src/fourier.c; nothing is drawn by hand. */
+ * Every curve is computed by src/fourier.c; the other models are in tests/figs_*.c. */
 #include "../src/fourier.h"
 #include "../src/svg.h"
+#include "figs.h"
 
 #include <math.h>
 #include <stdio.h>
@@ -12,9 +13,9 @@
 
 static const int CELLS = 20000;
 static char dir[512];
-static FILE *values;
+FILE *values;
 
-static const char *path(const char *name)
+const char *fig_path(const char *name)
 {
     static char buf[600];
     snprintf(buf, sizeof buf, "%s/%s", dir, name);
@@ -45,7 +46,7 @@ static int coefficients(void)
     Series s[2] = {{"4 / (pi k)", cx, cy, M + 1, "#555555", SVG_LINE},
                    {"b_k by quadrature", kx, by, K, "#1f77b4", SVG_DOTS}};
     Chart c = {"Sine coefficients of the square wave", "k", "b_k", 0, 16, -0.1, 1.4, NULL, 0, 8};
-    return svg_plot(path("coefficients.svg"), &c, s, 2);
+    return svg_plot(fig_path("coefficients.svg"), &c, s, 2);
 }
 
 /* S02: the square wave and the partial sums S_1, S_3, S_10. */
@@ -70,7 +71,7 @@ static int partial_sums(void)
     }
     Chart c = {"Partial sums of the square wave", "x", "f(x) and S_n(x)", -PI, PI, -1.5, 2.1,
                NULL, 0, 6};
-    return svg_plot(path("partial-sums.svg"), &c, s, N + 1);
+    return svg_plot(fig_path("partial-sums.svg"), &c, s, N + 1);
 }
 
 /* S02: log10 of the mean-square error against log10 n, with 4 / (pi n). */
@@ -94,7 +95,7 @@ static int mean_square(void)
                    {"E_n by quadrature", nx, ey, N, "#1f77b4", SVG_DOTS}};
     Chart c = {"Mean-square error of the partial sums", "log10 n", "log10 E_n", 0, 0, 0, 0, NULL,
                0, 0};
-    return svg_plot(path("mean-square.svg"), &c, s, 2);
+    return svg_plot(fig_path("mean-square.svg"), &c, s, 2);
 }
 
 /* S03: S_n against n x / pi near the jump; the peaks coincide. */
@@ -119,7 +120,7 @@ static int gibbs_zoom(void)
     s[N] = (Series){"f = 1", lx, ly, 2, "#555555", SVG_LINE};
     Chart c = {"Partial sums next to the jump, rescaled", "n x / pi", "S_n(x)", 0, 3, 0, 1.6,
                "peak at n x / pi = 1/2", 0.5, 6};
-    return svg_plot(path("gibbs-zoom.svg"), &c, s, N + 1);
+    return svg_plot(fig_path("gibbs-zoom.svg"), &c, s, N + 1);
 }
 
 /* S03: the overshoot fraction against log10 n, with its limit. */
@@ -143,7 +144,7 @@ static int gibbs(void)
                    {"(max S_n - 1) / 2", nx, oy, N, "#d62728", SVG_LINE_DOTS}};
     Chart c = {"Gibbs overshoot as a fraction of the jump", "log10 n", "overshoot / jump", 0, 4,
                0.08, 0.14, NULL, 0, 6};
-    return svg_plot(path("gibbs.svg"), &c, s, 2);
+    return svg_plot(fig_path("gibbs.svg"), &c, s, 2);
 }
 
 int main(int argc, char **argv)
@@ -153,7 +154,7 @@ int main(int argc, char **argv)
         return 2;
     }
     strcpy(dir, argv[1]);
-    values = fopen(path("values.md"), "w");
+    values = fopen(fig_path("values.md"), "w");
     if (!values) {
         perror("values.md");
         return 1;
