@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 472" width="720" height="472" font-family="sans-serif" font-size="12">
+<rect width="720" height="472" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Largest Lyapunov exponent from an orbit of length T</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">1</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">0.7</text>
+<line x1="196.0" y1="44" x2="196.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="300.0" x2="700" y2="300.0" stroke="#e3e3e3"/>
+<text x="196.0" y="382" text-anchor="middle" fill="#444">1.6</text>
+<text x="62" y="304.0" text-anchor="end" fill="#444">0.8</text>
+<line x1="322.0" y1="44" x2="322.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="236.0" x2="700" y2="236.0" stroke="#e3e3e3"/>
+<text x="322.0" y="382" text-anchor="middle" fill="#444">2.2</text>
+<text x="62" y="240.0" text-anchor="end" fill="#444">0.9</text>
+<line x1="448.0" y1="44" x2="448.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="172.0" x2="700" y2="172.0" stroke="#e3e3e3"/>
+<text x="448.0" y="382" text-anchor="middle" fill="#444">2.8</text>
+<text x="62" y="176.0" text-anchor="end" fill="#444">1</text>
+<line x1="574.0" y1="44" x2="574.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="108.0" x2="700" y2="108.0" stroke="#e3e3e3"/>
+<text x="574.0" y="382" text-anchor="middle" fill="#444">3.4</text>
+<text x="62" y="112.0" text-anchor="end" fill="#444">1.1</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">4</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">1.2</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">log10 T</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">estimate</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<polyline fill="none" stroke="#555555" stroke-width="2" points="70.0,232.4 700.0,232.4 "/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="70.0,254.2 85.7,84.9 101.5,81.8 117.2,97.8 133.0,87.3 148.8,134.0 164.5,107.7 180.3,138.9 196.0,153.2 211.8,108.1 227.5,144.3 243.3,182.9 259.0,193.2 274.7,217.0 290.5,210.6 306.3,209.6 322.0,212.4 337.7,221.6 353.5,217.5 369.3,228.0 385.0,226.4 400.8,221.9 416.5,225.1 432.2,224.4 448.0,225.1 463.8,227.1 479.5,228.4 495.3,230.2 511.0,228.4 526.8,229.2 542.5,228.9 558.2,227.7 574.0,228.9 589.7,229.9 605.5,229.7 621.2,230.6 637.0,230.8 652.7,230.8 668.5,231.1 684.3,231.4 700.0,232.5 "/>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="70.0,92.9 85.7,170.8 101.5,255.3 117.2,274.0 133.0,256.9 148.8,246.0 164.5,228.0 180.3,235.1 196.0,240.6 211.8,239.9 227.5,266.3 243.3,282.0 259.0,264.5 274.7,234.5 290.5,240.7 306.3,241.5 322.0,238.7 337.7,235.1 353.5,238.4 369.3,236.6 385.0,238.6 400.8,236.8 416.5,234.5 432.2,234.9 448.0,231.8 463.8,231.1 479.5,233.1 495.3,237.2 511.0,236.8 526.8,234.8 542.5,234.9 558.2,234.4 574.0,233.1 589.7,234.0 605.5,235.0 621.2,234.8 637.0,234.4 652.7,234.4 668.5,234.2 684.3,233.6 700.0,233.2 "/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="70.0,359.2 85.7,368.0 101.5,334.6 117.2,330.9 133.0,191.1 148.8,263.7 164.5,265.5 180.3,247.6 196.0,236.6 211.8,270.1 227.5,260.0 243.3,286.4 259.0,244.4 274.7,256.1 290.5,262.5 306.3,258.9 322.0,259.0 337.7,254.8 353.5,250.1 369.3,247.9 385.0,237.4 400.8,236.2 416.5,242.9 432.2,238.5 448.0,240.9 463.8,237.9 479.5,234.3 495.3,235.2 511.0,233.2 526.8,232.5 542.5,232.7 558.2,231.0 574.0,231.6 589.7,231.8 605.5,232.6 621.2,233.5 637.0,232.6 652.7,232.1 668.5,231.9 684.3,232.1 700.0,231.8 "/>
+</g>
+<rect x="70" y="420" width="630" height="44" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<line x1="76" y1="433" x2="92" y2="433" stroke="#555555" stroke-width="2"/><text x="98" y="437" fill="#222">reference 0.90566</text>
+<line x1="391" y1="433" x2="407" y2="433" stroke="#1f77b4" stroke-width="2"/><text x="413" y="437" fill="#222">from (1, 1, 1)</text>
+<line x1="76" y1="451" x2="92" y2="451" stroke="#2ca02c" stroke-width="2"/><text x="98" y="455" fill="#222">from (-5, 3, 20)</text>
+<line x1="391" y1="451" x2="407" y2="451" stroke="#d62728" stroke-width="2"/><text x="413" y="455" fill="#222">from (0.1, -8, 35)</text>
+</svg>

@@ -13,5 +13,8 @@ const char *fig_path(const char *name);
 /* One generator per model; each returns 0 on success. */
 int figs_picard(void);
 int figs_stability(void);
+int figs_lorenz(void);
+int figs_doubling(void);
+int figs_mandelbrot(void);
 
 #endif

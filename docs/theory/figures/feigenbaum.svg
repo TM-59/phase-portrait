@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 454" width="720" height="454" font-family="sans-serif" font-size="12">
+<rect width="720" height="454" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Distance of the ratios from 4.669201609</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">2</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">-8</text>
+<line x1="148.8" y1="44" x2="148.8" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="324.0" x2="700" y2="324.0" stroke="#e3e3e3"/>
+<text x="148.8" y="382" text-anchor="middle" fill="#444">3</text>
+<text x="62" y="328.0" text-anchor="end" fill="#444">-7</text>
+<line x1="227.5" y1="44" x2="227.5" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="284.0" x2="700" y2="284.0" stroke="#e3e3e3"/>
+<text x="227.5" y="382" text-anchor="middle" fill="#444">4</text>
+<text x="62" y="288.0" text-anchor="end" fill="#444">-6</text>
+<line x1="306.2" y1="44" x2="306.2" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="244.0" x2="700" y2="244.0" stroke="#e3e3e3"/>
+<text x="306.2" y="382" text-anchor="middle" fill="#444">5</text>
+<text x="62" y="248.0" text-anchor="end" fill="#444">-5</text>
+<line x1="385.0" y1="44" x2="385.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="204.0" x2="700" y2="204.0" stroke="#e3e3e3"/>
+<text x="385.0" y="382" text-anchor="middle" fill="#444">6</text>
+<text x="62" y="208.0" text-anchor="end" fill="#444">-4</text>
+<line x1="463.8" y1="44" x2="463.8" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="164.0" x2="700" y2="164.0" stroke="#e3e3e3"/>
+<text x="463.8" y="382" text-anchor="middle" fill="#444">7</text>
+<text x="62" y="168.0" text-anchor="end" fill="#444">-3</text>
+<line x1="542.5" y1="44" x2="542.5" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="124.0" x2="700" y2="124.0" stroke="#e3e3e3"/>
+<text x="542.5" y="382" text-anchor="middle" fill="#444">8</text>
+<text x="62" y="128.0" text-anchor="end" fill="#444">-2</text>
+<line x1="621.2" y1="44" x2="621.2" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="84.0" x2="700" y2="84.0" stroke="#e3e3e3"/>
+<text x="621.2" y="382" text-anchor="middle" fill="#444">9</text>
+<text x="62" y="88.0" text-anchor="end" fill="#444">-1</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">10</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">0</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">n</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">log10 |delta_n / delta - 1|</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="70.0,114.2 148.8,146.3 227.5,191.5 306.2,204.2 385.0,237.1 463.8,260.0 542.5,288.9 621.2,314.5 700.0,360.9 "/>
+<circle cx="70.0" cy="114.2" r="3.5" fill="#1f77b4"/>
+<circle cx="148.8" cy="146.3" r="3.5" fill="#1f77b4"/>
+<circle cx="227.5" cy="191.5" r="3.5" fill="#1f77b4"/>
+<circle cx="306.2" cy="204.2" r="3.5" fill="#1f77b4"/>
+<circle cx="385.0" cy="237.1" r="3.5" fill="#1f77b4"/>
+<circle cx="463.8" cy="260.0" r="3.5" fill="#1f77b4"/>
+<circle cx="542.5" cy="288.9" r="3.5" fill="#1f77b4"/>
+<circle cx="621.2" cy="314.5" r="3.5" fill="#1f77b4"/>
+<circle cx="700.0" cy="360.9" r="3.5" fill="#1f77b4"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="70.0,98.9 148.8,126.5 227.5,153.2 306.2,180.1 385.0,206.8 463.8,233.6 542.5,260.4 621.2,287.1 700.0,314.8 "/>
+<circle cx="70.0" cy="98.9" r="3.5" fill="#d62728"/>
+<circle cx="148.8" cy="126.5" r="3.5" fill="#d62728"/>
+<circle cx="227.5" cy="153.2" r="3.5" fill="#d62728"/>
+<circle cx="306.2" cy="180.1" r="3.5" fill="#d62728"/>
+<circle cx="385.0" cy="206.8" r="3.5" fill="#d62728"/>
+<circle cx="463.8" cy="233.6" r="3.5" fill="#d62728"/>
+<circle cx="542.5" cy="260.4" r="3.5" fill="#d62728"/>
+<circle cx="621.2" cy="287.1" r="3.5" fill="#d62728"/>
+<circle cx="700.0" cy="314.8" r="3.5" fill="#d62728"/>
+</g>
+<rect x="70" y="420" width="630" height="26" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<circle cx="84" cy="433" r="4" fill="#1f77b4"/><line x1="76" y1="433" x2="92" y2="433" stroke="#1f77b4" stroke-width="2"/><text x="98" y="437" fill="#222">r x (1 - x)</text>
+<circle cx="399" cy="433" r="4" fill="#d62728"/><line x1="391" y1="433" x2="407" y2="433" stroke="#d62728" stroke-width="2"/><text x="413" y="437" fill="#222">r sin(pi x)</text>
+</svg>

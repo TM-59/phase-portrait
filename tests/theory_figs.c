@@ -166,7 +166,10 @@ int main(int argc, char **argv)
             CELLS);
     int bad = coefficients() | partial_sums() | mean_square() | gibbs_zoom() | gibbs() |
               figs_picard() |
-              figs_stability();
+              figs_stability() |
+              figs_lorenz() |
+              figs_doubling() |
+              figs_mandelbrot();
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");
         return 1;
