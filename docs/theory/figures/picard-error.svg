@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 454" width="720" height="454" font-family="sans-serif" font-size="12">
+<rect width="720" height="454" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Error of Picard's iterates for y' = y on [0, 1]</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">0</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">-20</text>
+<line x1="196.0" y1="44" x2="196.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="300.0" x2="700" y2="300.0" stroke="#e3e3e3"/>
+<text x="196.0" y="382" text-anchor="middle" fill="#444">4</text>
+<text x="62" y="304.0" text-anchor="end" fill="#444">-15.6</text>
+<line x1="322.0" y1="44" x2="322.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="236.0" x2="700" y2="236.0" stroke="#e3e3e3"/>
+<text x="322.0" y="382" text-anchor="middle" fill="#444">8</text>
+<text x="62" y="240.0" text-anchor="end" fill="#444">-11.2</text>
+<line x1="448.0" y1="44" x2="448.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="172.0" x2="700" y2="172.0" stroke="#e3e3e3"/>
+<text x="448.0" y="382" text-anchor="middle" fill="#444">12</text>
+<text x="62" y="176.0" text-anchor="end" fill="#444">-6.8</text>
+<line x1="574.0" y1="44" x2="574.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="108.0" x2="700" y2="108.0" stroke="#e3e3e3"/>
+<text x="574.0" y="382" text-anchor="middle" fill="#444">16</text>
+<text x="62" y="112.0" text-anchor="end" fill="#444">-2.4</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">20</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">2</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">n</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">log10 of the error</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<polyline fill="none" stroke="#555555" stroke-width="2" points="70.0,73.1 101.5,73.1 133.0,77.5 164.5,84.4 196.0,93.2 227.5,103.3 259.0,114.7 290.5,126.9 322.0,140.1 353.5,154.0 385.0,168.5 416.5,183.7 448.0,199.4 479.5,215.6 511.0,232.2 542.5,249.3 574.0,266.8 605.5,284.7 637.0,303.0 668.5,321.6 700.0,340.5 "/>
+<circle cx="70.0" cy="69.7" r="3.5" fill="#d62728"/>
+<circle cx="101.5" cy="75.2" r="3.5" fill="#d62728"/>
+<circle cx="133.0" cy="82.7" r="3.5" fill="#d62728"/>
+<circle cx="164.5" cy="91.8" r="3.5" fill="#d62728"/>
+<circle cx="196.0" cy="102.2" r="3.5" fill="#d62728"/>
+<circle cx="227.5" cy="113.7" r="3.5" fill="#d62728"/>
+<circle cx="259.0" cy="126.1" r="3.5" fill="#d62728"/>
+<circle cx="290.5" cy="139.3" r="3.5" fill="#d62728"/>
+<circle cx="322.0" cy="153.3" r="3.5" fill="#d62728"/>
+<circle cx="353.5" cy="167.9" r="3.5" fill="#d62728"/>
+<circle cx="385.0" cy="183.1" r="3.5" fill="#d62728"/>
+<circle cx="416.5" cy="198.8" r="3.5" fill="#d62728"/>
+<circle cx="448.0" cy="215.1" r="3.5" fill="#d62728"/>
+<circle cx="479.5" cy="231.8" r="3.5" fill="#d62728"/>
+<circle cx="511.0" cy="248.9" r="3.5" fill="#d62728"/>
+<circle cx="542.5" cy="266.5" r="3.5" fill="#d62728"/>
+<circle cx="574.0" cy="285.1" r="3.5" fill="#d62728"/>
+<circle cx="605.5" cy="292.0" r="3.5" fill="#d62728"/>
+<circle cx="637.0" cy="292.0" r="3.5" fill="#d62728"/>
+<circle cx="668.5" cy="292.0" r="3.5" fill="#d62728"/>
+<circle cx="700.0" cy="292.0" r="3.5" fill="#d62728"/>
+</g>
+<rect x="70" y="420" width="630" height="26" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<line x1="76" y1="433" x2="92" y2="433" stroke="#555555" stroke-width="2"/><text x="98" y="437" fill="#222">1 / n!</text>
+<circle cx="399" cy="433" r="4" fill="#d62728"/><text x="413" y="437" fill="#222">largest error of the n-th iterate</text>
+</svg>

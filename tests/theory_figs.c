@@ -164,7 +164,8 @@ int main(int argc, char **argv)
                     "three-point Gauss-Legendre rule on %d cells.\n\n| Figure | Point | Value |\n"
                     "|---|---|---|\n",
             CELLS);
-    int bad = coefficients() | partial_sums() | mean_square() | gibbs_zoom() | gibbs();
+    int bad = coefficients() | partial_sums() | mean_square() | gibbs_zoom() | gibbs() |
+              figs_picard();
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");
         return 1;

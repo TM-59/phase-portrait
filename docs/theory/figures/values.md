@@ -42,3 +42,24 @@ Square wave with jump 2 at x = 0; integrals by the three-point Gauss-Legendre ru
 | gibbs | n = 100 | overshoot 0.089494038950 (limit 0.089489872236), excess 4.167e-06, 24 n^2 excess 1.000011, peak at x = 0.015707963294 (pi / (2n) = 0.015707963268) |
 | gibbs | n = 1000 | overshoot 0.089489913903 (limit 0.089489872236), excess 4.167e-08, 24 n^2 excess 1.000000, peak at x = 0.001570796382 (pi / (2n) = 0.001570796327) |
 | gibbs | n = 10000 | overshoot 0.089489872653 (limit 0.089489872236), excess 4.167e-10, 24 n^2 excess 1.000004, peak at x = 0.000157079634 (pi / (2n) = 0.000157079633) |
+| picard error | n = 0 | largest error on [0, 1] 1.718e+00, 1 / n! = 1.000e+00 |
+| picard error | n = 1 | largest error on [0, 1] 7.183e-01, 1 / n! = 1.000e+00 |
+| picard error | n = 2 | largest error on [0, 1] 2.183e-01, 1 / n! = 5.000e-01 |
+| picard error | n = 3 | largest error on [0, 1] 5.162e-02, 1 / n! = 1.667e-01 |
+| picard error | n = 4 | largest error on [0, 1] 9.948e-03, 1 / n! = 4.167e-02 |
+| picard error | n = 5 | largest error on [0, 1] 1.615e-03, 1 / n! = 8.333e-03 |
+| picard error | n = 6 | largest error on [0, 1] 2.263e-04, 1 / n! = 1.389e-03 |
+| picard error | n = 7 | largest error on [0, 1] 2.786e-05, 1 / n! = 1.984e-04 |
+| picard error | n = 8 | largest error on [0, 1] 3.059e-06, 1 / n! = 2.480e-05 |
+| picard error | n = 9 | largest error on [0, 1] 3.029e-07, 1 / n! = 2.756e-06 |
+| picard error | n = 10 | largest error on [0, 1] 2.731e-08, 1 / n! = 2.756e-07 |
+| picard error | n = 11 | largest error on [0, 1] 2.261e-09, 1 / n! = 2.505e-08 |
+| picard error | n = 12 | largest error on [0, 1] 1.729e-10, 1 / n! = 2.088e-09 |
+| picard error | n = 13 | largest error on [0, 1] 1.229e-11, 1 / n! = 1.606e-10 |
+| picard error | n = 14 | largest error on [0, 1] 8.149e-13, 1 / n! = 1.147e-11 |
+| picard error | n = 15 | largest error on [0, 1] 5.018e-14, 1 / n! = 7.647e-13 |
+| picard error | n = 16 | largest error on [0, 1] 2.665e-15, 1 / n! = 4.779e-14 |
+| picard error | n = 17 | largest error on [0, 1] 8.882e-16, 1 / n! = 2.811e-15 |
+| picard error | n = 18 | largest error on [0, 1] 8.882e-16, 1 / n! = 1.562e-16 |
+| picard error | n = 19 | largest error on [0, 1] 8.882e-16, 1 / n! = 8.221e-18 |
+| picard error | n = 20 | largest error on [0, 1] 8.882e-16, 1 / n! = 4.110e-19 |

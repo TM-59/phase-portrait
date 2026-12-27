@@ -20,7 +20,7 @@ For $y' = y$, $y(0) = 1$ and $\varphi_0 = 1$ the iterates are the Taylor polynom
 
 ![Error of the iterates against n](figures/picard-error.svg)
 
-*Figure: $\log_{10}$ of the largest error on $[0, 1]$ (dots) and of the bound $L^n T^n/n!$ (line) against $n$. The error is below the bound and falls faster than any geometric rate; from $n = 17$ on it is the rounding error.*
+*Figure: $\log_{10}$ of the largest error on $[0, 1]$ (dots) and of the bound $L^n T^n/n!$ (line) against $n$. From $n = 1$ on the error is below the bound and falls faster than any geometric rate, until from $n = 17$ on only the rounding error of about $10^{-15}$ is left.*
 
 **Assumptions and where they break.** The Lipschitz constant must hold for all $y$ that the iterates and the solution reach; S05 treats an $f$ that is Lipschitz only locally, S06 one that is not. The bound holds for every $T$, but for large $LT$ the factor $(LT)^n/n!$ first grows, up to $n \approx LT$.
 
@@ -38,7 +38,7 @@ For $y' = y^2$, $y(0) = 1$ and $b = 1$: $M = 4$, $L = 4$, $h = 1/4$. The solutio
 
 ![Picard iterates of y' = y^2](figures/picard-square.svg)
 
-*Figure: the iterates $\varphi_1, \dots, \varphi_4$ for $y' = y^2$ and the solution $1/(1 - t)$ on $[0, 0.6]$. The dashed line marks $h = 1/4$, up to which the theorem promises convergence.*
+*Figure: the iterates $\varphi_0, \dots, \varphi_4$ for $y' = y^2$ and the solution $1/(1 - t)$ on $[0, 0.6]$. The dashed line marks $h = 1/4$, up to which the theorem promises convergence.*
 
 **Assumptions and where they break.** The guaranteed interval is not the largest one: the solution of the example lives on $[0, 1)$. No choice of $b$ gives more than $h = \max_b b/(1 + b)^2 = 1/4$ in one step, but the theorem can be applied again from the end point.
 
