@@ -93,3 +93,4 @@ These are plumbing; they appear here so that the check can tell "not a law" from
 | Function | What it is |
 |---|---|
 | `src/svg.c#svg_plot` | writes the line and point charts of this handbook (`make theory-figs`) |
+| `src/svg.c#svg_raster` | writes the pictures made of cells, with the same axes |
