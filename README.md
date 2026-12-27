@@ -28,6 +28,36 @@ What `make test` compares with theory (measured on the current code; $S_n$ has $
 
 The peak moves towards the jump as $\pi/(2n)$ but keeps its height of about 8.95 % of the jump: the series converges at every point, never uniformly near the jump. The height is the midpoint rule for $\frac{2}{\pi}\int_0^{\pi} \frac{\sin t}{t}\,\mathrm{d}t$, which is why the excess falls exactly as $1/(24 n^2)$.
 
+### Picard iteration
+
+Integrating $y' = f(t, y)$ with a guess on the right and repeating converges to the only solution when $f$ is Lipschitz in $y$, with an error of at most $K(Lt)^n/n!$. For $y' = y$ the guesses are the Taylor polynomials of $e^t$ ([src/picard.c](src/picard.c), theory in [docs/theory/02-picard.md](docs/theory/02-picard.md)).
+
+![Error of the iterates against n](docs/theory/figures/picard-error.svg)
+
+| Check | Measured | Theory | Tolerance |
+|---|---|---|---|
+| Excess of the error over $(e^T - 1)\,t^n/n!$, $n \le 20$, on $[0, 1]$ and $[0, 2]$ | at most $1.8 \times 10^{-15}$ | $\le 0$ | $1 \times 10^{-13}$ (rounding) |
+| Iterates of $y' = y$ against the Taylor polynomials, $n \le 20$ | $8.9 \times 10^{-16}$ | 0 | $1 \times 10^{-13}$ |
+| 20th iterate of $y' = y^2$ on $[0, 1/4]$ against $1/(1 - t)$ | $2.2 \times 10^{-16}$ | 0 | $1 \times 10^{-12}$ |
+| 40th iterate of $y' = 2\sqrt{\lvert y \rvert}$ from $\varphi_0 = t$ against $t^2$ | $6.1 \times 10^{-12}$ | 0 | $1 \times 10^{-3}$ |
+
+The last equation has no Lipschitz constant at $y = 0$, and the limit depends on the guess: from $\varphi_0 = 0$ the iterates stay at 0, which is a solution as well.
+
+### Linear stability of fixed points
+
+The eigenvalues of the Jacobian at a fixed point say whether its neighbours come back or leave and whether they turn: saddle, node, spiral or centre. The tests compare this with the type that 16 orbits show when they are followed forwards and backwards in time, without looking at the eigenvalues ([src/stability.c](src/stability.c), theory in [docs/theory/03-linear-stability.md](docs/theory/03-linear-stability.md)).
+
+![Orbits of the damped pendulum](docs/theory/figures/pendulum.svg)
+
+| Check | Measured | Theory | Tolerance |
+|---|---|---|---|
+| Type shown by the orbits, 84 matrices with 42 pairs of trace and determinant | 84 of 84 as the eigenvalues say | all | exact |
+| Angular frequency of a small swing of the pendulum, $c = 0.3$ | 0.988685992 | $\sqrt{1 - c^2/4} = 0.988685997$ | $1 \times 10^{-5}$ (relative) |
+| Growth rate away from the top | 0.861187421 | $-c/2 + \sqrt{1 + c^2/4} = 0.861187421$ | $1 \times 10^{-6}$ (relative) |
+| $x' = -y - xr^2$, $y' = x - yr^2$: radius at $t = 40$ from 0.1 | 0.074535599 | $0.1/\sqrt{1.8} = 0.074535599$ | $1 \times 10^{-8}$ (relative) |
+
+The last system has a centre as linear part, yet its orbits spiral in: with eigenvalues on the imaginary axis the linear part decides nothing.
+
 ## Running
 
 ```sh
@@ -42,7 +72,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Analysis and differential equations: Picard iteration and existence of ODE solutions, Linear stability of fixed points, Lorenz system and the largest Lyapunov exponent, Logistic map and the Feigenbaum constant, Mandelbrot set and its area estimate, Residue theorem for real integrals, Conformal maps preserve angles, Heat equation and the maximum principle.
+Analysis and differential equations: Lorenz system and the largest Lyapunov exponent, Logistic map and the Feigenbaum constant, Mandelbrot set and its area estimate, Residue theorem for real integrals, Conformal maps preserve angles, Heat equation and the maximum principle.
 
 ## License
 

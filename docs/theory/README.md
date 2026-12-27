@@ -9,6 +9,8 @@ Why the program is correct, from the repository alone: every theorem the code re
 ## Pages
 
 1. [Fourier series and the Gibbs phenomenon](01-fourier-gibbs.md) — the coefficients of the square wave, Parseval's identity and the mean-square error, the Gibbs overshoot
+2. [Picard iteration and the existence of solutions](02-picard.md) — convergence like a factorial, the guaranteed interval, two limits without a Lipschitz condition
+3. [Linear stability of fixed points](03-linear-stability.md) — the six types in the trace–determinant plane, the linear part of a nonlinear system, the undecided centre
 
 ## How the pieces depend on each other
 
@@ -16,6 +18,10 @@ Why the program is correct, from the repository alone: every theorem the code re
 flowchart TD
     S01["S01 coefficients of the square wave"] --> S02["S02 Parseval and the mean-square error 4/(pi n)"]
     S01 --> S03["S03 Gibbs overshoot Si(pi)/pi - 1/2 of the jump"]
+    S04["S04 Picard iterates: error at most K (L t)^n / n!"] --> S05["S05 a local Lipschitz constant gives an interval b/M"]
+    S04 --> S06["S06 without a Lipschitz constant the start decides the limit"]
+    S07["S07 trace and determinant give the type of the origin"] --> S08["S08 the Jacobian decides when no eigenvalue is on the imaginary axis"]
+    S07 --> S09["S09 a centre of the linear part decides nothing"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -25,6 +31,12 @@ flowchart TD
 | S01 | The square wave $f = \operatorname{sign}$ on $(-\pi, \pi)$ has $a_k = 0$ and $b_k = 4/(\pi k)$ for odd $k$, $b_k = 0$ for even $k$ | [1](01-fourier-gibbs.md) | `figures/coefficients.svg` | `src/fourier.c#square_wave`, `src/fourier.c#fourier_coefficient` | `tests/test_fourier.c#test_square_wave_coefficients` |
 | S02 | Parseval: $\frac{1}{\pi}\int_{-\pi}^{\pi} f^2 = \sum b_k^2$, so the partial sum $S_n$ with $n$ odd harmonics has $\int_{-\pi}^{\pi} (f - S_n)^2 = 2\pi - \pi\sum_{j \le n} b_{2j-1}^2 = \frac{4}{\pi n}\big(1 + O(n^{-2})\big)$ | [1](01-fourier-gibbs.md) | `figures/partial-sums.svg`, `figures/mean-square.svg` | `src/fourier.c#square_partial_sum`, `src/fourier.c#mean_square_error` | `tests/test_fourier.c#test_parseval_mean_square_error` |
 | S03 | Gibbs: the largest value of $S_n$ on $(0, \pi)$ is at $x = \pi/(2n)$ and overshoots the jump of 2 by $\mathrm{Si}(\pi)/\pi - 1/2 = 0.0894899$ of the jump in the limit, with an excess of $1/(24 n^2) + O(n^{-4})$; at $x = \pi/2$ the partial sums converge to $f$ | [1](01-fourier-gibbs.md) | `figures/gibbs-zoom.svg`, `figures/gibbs.svg` | `src/fourier.c#gibbs_peak`, `src/fourier.c#gibbs_limit`, `src/fourier.c#square_partial_sum` | `tests/test_fourier.c#test_gibbs_overshoot_limit`, `tests/test_fourier.c#test_gibbs_excess_falls_as_n_squared`, `tests/test_fourier.c#test_pointwise_convergence_away_from_the_jump` |
+| S04 | For $f$ with Lipschitz constant $L$ in $y$ the iterates $\varphi_{n+1}(t) = y_0 + \int_0^t f(s, \varphi_n(s))\,\mathrm{d}s$ converge to the only solution with error at most $K(Lt)^n/n!$; for $y' = y$ they are the Taylor polynomials of $e^t$ | [2](02-picard.md) | `figures/picard-iterates.svg`, `figures/picard-error.svg` | `src/picard.c#picard_nodes`, `src/picard.c#picard_step`, `src/picard.c#picard_bound` | `tests/test_picard.c#test_picard_integration`, `tests/test_picard.c#test_iterates_are_taylor_polynomials`, `tests/test_picard.c#test_error_stays_below_the_factorial_bound` |
+| S05 | With $\lvert f \rvert \le M$ and the constant $L$ on $\lvert y - y_0 \rvert \le b$ only, the same holds on $[0, b/M]$; for $y' = y^2$, $y(0) = 1$ this is $[0, 1/4]$ | [2](02-picard.md) | `figures/picard-square.svg` | `src/picard.c#picard_step` | `tests/test_picard.c#test_nonlinear_equation_on_the_guaranteed_interval` |
+| S06 | $y' = 2\sqrt{\lvert y \rvert}$, $y(0) = 0$ has no Lipschitz constant and several solutions; the iterates from 0 stay at 0, those from $t$ converge to $t^2$ | [2](02-picard.md) | `figures/picard-root.svg` | `src/picard.c#picard_step` | `tests/test_picard.c#test_without_lipschitz_the_start_decides` |
+| S07 | The eigenvalues $\frac{\tau}{2} \pm \sqrt{\frac{\tau^2}{4} - \Delta}$ of $A$ make the origin of $x' = Ax$ a saddle, a node, a spiral or a centre | [3](03-linear-stability.md) | `figures/trace-determinant.svg` | `src/stability.c#eigen2`, `src/stability.c#classify_linear`, `src/stability.c#linear_field`, `src/stability.c#plane_step`, `src/stability.c#watch_fixed_point` | `tests/test_stability.c#test_orbits_match_the_type_of_every_eigenvalue_case`, `tests/test_stability.c#test_zero_eigenvalue_is_undecided`, `tests/test_stability.c#test_linear_orbits_are_exponentials` |
+| S08 | When no eigenvalue of the Jacobian has real part 0, the orbits near a fixed point behave like those of the linear part, at the rates of its eigenvalues | [3](03-linear-stability.md) | `figures/pendulum.svg` | `src/stability.c#jacobian2`, `src/stability.c#watch_fixed_point` | `tests/test_stability.c#test_nonlinear_fixed_points_have_the_type_of_the_jacobian`, `tests/test_stability.c#test_rates_near_a_fixed_point_are_the_eigenvalues` |
+| S09 | $x' = -y + axr^2$, $y' = x + ayr^2$ has a centre as linear part for every $a$, but $r(t) = r_0/\sqrt{1 - 2ar_0^2t}$ | [3](03-linear-stability.md) | `figures/centre.svg` | `src/stability.c#classify_linear`, `src/stability.c#watch_fixed_point` | `tests/test_stability.c#test_a_centre_does_not_decide` |
 
 ## Checks and tolerances
 
@@ -37,6 +49,17 @@ The square wave is $f(x) = -1$ on $(-\pi, 0)$, $f(x) = 1$ on $(0, \pi)$ and $f =
 | `test_gibbs_overshoot_limit` | $(\max S_n - 1)/2$ for $n = 1000$ against $\mathrm{Si}(\pi)/\pi - 1/2$, with $\mathrm{Si}(\pi)$ by Simpson's rule in the test; that limit against 0.0895; the place of the maximum against $\pi/(2n)$; the overshoot at $n = 100$ and $n = 10\,000$ | 0.1 % (relative); 0.1 %; $1 \times 10^{-6}$ (relative); 0.1 % |
 | `test_gibbs_excess_falls_as_n_squared` | observed order $\log_{10}(e_{100}/e_{1000})$ of the excess $e_n$ of the overshoot over its limit; $e_n \cdot 24 n^2$ at $n = 100$ | within 2 % of 2; within 1 % of 1 |
 | `test_pointwise_convergence_away_from_the_jump` | $\lvert S_n(\pi/2) - 1 \rvert$ for $n = 10, 100, 1000$ against the alternating-series bound $\frac{4}{\pi (2n+1)}$; $\max S_n - 1$ for the same $n$ stays above 0.17 | $\le$ bound; $\ge 0.17$ |
+| `test_picard_integration` | the integrals of $(t/2)^k$, $k \le 32$, on $[0, 2]$ against $2(t/2)^{k+1}/(k+1)$ at the 33 nodes | $1 \times 10^{-13}$ |
+| `test_iterates_are_taylor_polynomials` | 20 iterates of $y' = y$ on $[0, 1]$ against $\sum_{k \le n} t^k/k!$ | $1 \times 10^{-13}$ |
+| `test_error_stays_below_the_factorial_bound` | the error of the iterates $n \le 20$ against $(e^T - 1)\,t^n/n!$ on $[0, 1]$ and $[0, 2]$ and against $t^n/n!$ on $[0, 1]$; the 20th iterate against $e^t$ | $\le$ bound $+\,1 \times 10^{-13}$; $1 \times 10^{-12}$ |
+| `test_nonlinear_equation_on_the_guaranteed_interval` | the error of the iterates $n \le 20$ of $y' = y^2$ against $(4t)^n/n!$ on $[0, 1/4]$; $\lvert \varphi_n - 1 \rvert$; the 20th iterate against $1/(1-t)$ | $\le$ bound $+\,1 \times 10^{-13}$; $\le 1$; $1 \times 10^{-12}$ |
+| `test_without_lipschitz_the_start_decides` | 40 iterates of $y' = 2\sqrt{\lvert y \rvert}$ from 0 against 0 and from $t$ against $c_n t^{p_n}$; the last against $t^2$ | exact; $1 \times 10^{-3}$ |
+| `test_orbits_match_the_type_of_every_eigenvalue_case` | the type from the eigenvalues and the type from 16 orbits for 84 matrices with 42 pairs of trace and determinant; the characteristic equation | exact, 84 of 84; $1 \times 10^{-14}$ |
+| `test_zero_eigenvalue_is_undecided` | $\operatorname{diag}(-1, 0)$ gets no type | exact |
+| `test_linear_orbits_are_exponentials` | integrated orbits of a node, a spiral and a double eigenvalue at $t = 2$ against the closed forms | $1 \times 10^{-9}$ |
+| `test_nonlinear_fixed_points_have_the_type_of_the_jacobian` | Jacobians of the pendulum and van der Pol's oscillator at four fixed points; the types from them and from the orbits | $1 \times 10^{-9}$; exact |
+| `test_rates_near_a_fixed_point_are_the_eigenvalues` | frequency and decay of a small swing of the pendulum against $\sqrt{1 - c^2/4}$ and $-c/2$; the rates along the eigenvectors at the top against $-c/2 \pm \sqrt{1 + c^2/4}$ | $1 \times 10^{-5}$; $1 \times 10^{-6}$ (relative) |
+| `test_a_centre_does_not_decide` | for $a = -1, 0, 1$ the linear part against a centre, the orbits against stable spiral, centre, unstable spiral, and $r(40)$ against the formula | exact; $1 \times 10^{-8}$ (relative) |
 | `test_worse_keeps_nan` | the helper `worse` that folds the largest error: `worse(NaN, 1)` and `worse(1, NaN)` are NaN, so an error seeded with NaN for a refused call stays NaN; `worse(1, 2)` and `worse(2, 1)` are 2 | exact |
 
 ## Public functions that state no law
