@@ -13,6 +13,7 @@ Why the program is correct, from the repository alone: every theorem the code re
 3. [Linear stability of fixed points](03-linear-stability.md) — the six types in the trace–determinant plane, the linear part of a nonlinear system, the undecided centre
 4. [The Lorenz system and its largest Lyapunov exponent](04-lorenz.md) — shrinking volumes, the three exponents, the separation of neighbouring orbits
 5. [The logistic map and the Feigenbaum constant](05-period-doubling.md) — cycles of period $2^n$, the universal ratio of the intervals, the Lyapunov exponent of a map
+6. [The Mandelbrot set and its area](06-mandelbrot.md) — escape and the number π, the cardioid and the disc, the area by counting with a stated error
 
 ## How the pieces depend on each other
 
@@ -30,6 +31,9 @@ flowchart TD
     S13["S13 a cycle doubles its period when its multiplier passes -1"] --> S14["S14 the intervals shrink by 4.669..., for every quadratic maximum"]
     S13 --> S15["S15 Lyapunov exponent: ln 2 at r = 4, negative on stable cycles"]
     S11 -.-> S15
+    S16["S16 |z| > 2 never comes back; the escape time counts pi"] --> S18["S18 the area by counting, 1.5066, with a stated error"]
+    S13 -.-> S17["S17 the cardioid 3 pi / 8 and the disc pi / 16"]
+    S17 --> S18
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -51,6 +55,9 @@ flowchart TD
 | S13 | A cycle whose multiplier passes $-1$ gives way to one of twice the period; for $rx(1 - x)$ this happens at $r_1 = 3$, $r_2 = 1 + \sqrt 6$, $r_3 = 3.54409\ldots$ | [5](05-period-doubling.md) | `figures/logistic-attractor.svg` | `src/doubling.c#logistic_map`, `src/doubling.c#sine_map`, `src/doubling.c#cycle_solve`, `src/doubling.c#period_doubling`, `src/doubling.c#attractor_period` | `tests/test_doubling.c#test_first_bifurcations_are_known_exactly`, `tests/test_doubling.c#test_attractor_has_the_period_between_the_bifurcations` |
 | S14 | $(r_n - r_{n-1})/(r_{n+1} - r_n) \to \delta = 4.669201\ldots$ for every family with a quadratic maximum | [5](05-period-doubling.md) | `figures/feigenbaum.svg` | `src/doubling.c#period_doubling` | `tests/test_doubling.c#test_ratios_tend_to_feigenbaums_constant`, `tests/test_doubling.c#test_bifurcations_accumulate` |
 | S15 | The Lyapunov exponent of the logistic map is $\ln 2$ at $r = 4$ and $\frac1p\ln\lvert m \rvert$ on a stable cycle | [5](05-period-doubling.md) | `figures/logistic-lyapunov.svg` | `src/doubling.c#map_lyapunov` | `tests/test_doubling.c#test_lyapunov_exponent` |
+| S16 | $c \in M$ exactly when $\lvert z_n \rvert \le 2$ for all $n$; at $-\frac34 + i\varepsilon$ and $\frac14 + \varepsilon$ the orbit leaves after about $\pi/\varepsilon$ and $\pi/\sqrt\varepsilon$ steps | [6](06-mandelbrot.md) | `figures/mandelbrot.svg` | `src/mandelbrot.c#mandelbrot_escape` | `tests/test_mandelbrot.c#test_known_orbits`, `tests/test_mandelbrot.c#test_steps_at_the_cusps_count_pi` |
+| S17 | The parts of $M$ with an attracting fixed point and an attracting cycle of period 2 are the inside of a cardioid of area $\frac{3\pi}{8}$ and a disc of area $\frac{\pi}{16}$ | [6](06-mandelbrot.md) | `figures/mandelbrot-bulbs.svg` | `src/mandelbrot.c#mandelbrot_bulb` | `tests/test_mandelbrot.c#test_bulbs_are_where_the_cycles_attract`, `tests/test_mandelbrot.c#test_area_of_the_cardioid` |
+| S18 | Counting on randomly moved grids gives the area of $M$, $1.50659\ldots$, within three standard errors plus the area that is late to leave; $\pi(1 - \sum m b_m^2)$ bounds it from above | [6](06-mandelbrot.md) | `figures/mandelbrot-area.svg` | `src/mandelbrot.c#mandelbrot_area`, `src/mandelbrot.c#mandelbrot_laurent`, `src/mandelbrot.c#mandelbrot_area_bound` | `tests/test_mandelbrot.c#test_area_converges_within_the_stated_error`, `tests/test_mandelbrot.c#test_area_theorem_bounds` |
 
 ## Checks and tolerances
 
@@ -84,6 +91,12 @@ The square wave is $f(x) = -1$ on $(-\pi, 0)$, $f(x) = 1$ on $(0, \pi)$ and $f =
 | `test_ratios_tend_to_feigenbaums_constant` | $\delta_n$ against 4.669 for the logistic map ($n \ge 3$) and the sine map ($n \ge 4$); $\delta_{10}$ against OEIS A006890 | 0.5 %; $1 \times 10^{-6}$ (relative) |
 | `test_bifurcations_accumulate` | $r_{11}$ plus the rest of the geometric series against OEIS A098587 | $1 \times 10^{-10}$ (relative) |
 | `test_lyapunov_exponent` | $\lambda$ at $r = 4$ against $\ln 2$, at $r = 3.2$ and $r = 2.5$ against the multipliers, its sign at $r = 3.83$ and $r = 3.9$ | $1 \times 10^{-3}$; $1 \times 10^{-9}$ (relative); exact |
+| `test_known_orbits` | five points of $M$ and three outside with known orbits | exact |
+| `test_steps_at_the_cusps_count_pi` | steps times $\varepsilon$ at $-\frac34 + i\varepsilon$ and times $\sqrt\varepsilon$ at $\frac14 + \varepsilon$ against $\pi$, $\varepsilon = 10^{-2}, \dots, 10^{-6}$ | $3\varepsilon$; $3\sqrt\varepsilon$ |
+| `test_bulbs_are_where_the_cycles_attract` | the inequalities against the multipliers on 160 000 points; escape within 2000 steps; the numbers of points against $\frac{3\pi}{8}$ and $\frac{\pi}{16}$ | exact; none; 1 %, 2 % |
+| `test_area_of_the_cardioid` | the integral along the curve against $\frac{3\pi}{8}$; points 0.1 % off the curve | $1 \times 10^{-13}$ (relative); exact |
+| `test_area_converges_within_the_stated_error` | the area for $n = 64, \dots, 1024$ against 1.5065918849; the stated error at $n = 1024$ against $10^{-3}$ and against that at $n = 64$; the estimate at $n = 1024$ against 1.5066 | stated error; $\le 10^{-3}$, $\le \frac18$; $5 \times 10^{-4}$ |
+| `test_area_theorem_bounds` | $b_0, \dots, b_7$ against OEIS A054670 and A054671; the bounds for 8 to 2048 coefficients fall and stay above 1.68288 | $1 \times 10^{-15}$; strict |
 | `test_worse_keeps_nan` | the helper `worse` that folds the largest error: `worse(NaN, 1)` and `worse(1, NaN)` are NaN, so an error seeded with NaN for a refused call stays NaN; `worse(1, 2)` and `worse(2, 1)` are 2 | exact |
 
 ## Public functions that state no law
