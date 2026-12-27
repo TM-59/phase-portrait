@@ -8,7 +8,7 @@ For which complex numbers $c$ does the orbit $0, c, c^2 + c, \dots$ of $z \mapst
 
 ![The Mandelbrot set](figures/mandelbrot.svg)
 
-*Figure: the points that stay for 1000 steps (dark), inside bands of points that leave after 5, 10, 20 and 50 steps.*
+*Figure: the points that stay for 1000 steps (dark), and bands of points that leave after more than 50, 20, 10 and 5 steps.*
 
 **Assumptions and where they break.** A computer can prove that $c$ is outside $M$ (one $\lvert z_n \rvert > 2$, up to rounding) but by waiting alone never that it is inside. A finite number of steps therefore makes $M$ too large, most of all beside the points where two parts touch.
 
@@ -54,7 +54,7 @@ $$A \le \pi\Big(1 - \sum_{m=1}^{N} m\,b_m^2\Big), \qquad b_0 = -\tfrac12,\ b_1 =
 
 **Code.** `mandelbrot_area` counts, with the points of S17 decided at once; `mandelbrot_laurent` computes the coefficients by the recurrence of Ewing and Schober and `mandelbrot_area_bound` the bound.
 
-**Numerical check.** `test_area_converges_within_the_stated_error`: for $n = 64, 128, \dots, 1024$ with $L = 8n$ and 16 grids each, the distance from 1.5065918849 is at most the stated error; the stated error at $n = 1024$ is at most $1 \times 10^{-3}$ and at most an eighth of that at $n = 64$, and the estimate there is within $5 \times 10^{-4}$ of 1.5066. `test_area_theorem_bounds`: the first eight coefficients are the fractions of OEIS A054670 and A054671 within $1 \times 10^{-15}$; the bounds with $N = 8, 16, \dots, 2048$ fall and stay above 1.68288.
+**Numerical check.** `test_area_converges_within_the_stated_error`: for $n = 64, 128, \dots, 1024$ with $L = 32n$ and 16 grids each, the distance from 1.5065918849 is at most the stated error; the stated error at $n = 1024$ is at most $1 \times 10^{-3}$ and at most an eighth of that at $n = 64$, and the estimate there is within $5 \times 10^{-4}$ of 1.5066. (The first run had $L = 8n$. All estimates were within their stated errors, but at $n = 1024$ that error was $1.25 \times 10^{-3}$, above the limit of $1 \times 10^{-3}$ fixed before. The limit was kept and the number of steps raised.) `test_area_theorem_bounds`: the first eight coefficients are the fractions of OEIS A054670 and A054671 within $1 \times 10^{-15}$; the bounds with $N = 8, 16, \dots, 2048$ fall and stay above 1.68288.
 
 ## References
 

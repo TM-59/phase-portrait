@@ -95,7 +95,7 @@ The square wave is $f(x) = -1$ on $(-\pi, 0)$, $f(x) = 1$ on $(0, \pi)$ and $f =
 | `test_steps_at_the_cusps_count_pi` | steps times $\varepsilon$ at $-\frac34 + i\varepsilon$ and times $\sqrt\varepsilon$ at $\frac14 + \varepsilon$ against $\pi$, $\varepsilon = 10^{-2}, \dots, 10^{-6}$ | $3\varepsilon$; $3\sqrt\varepsilon$ |
 | `test_bulbs_are_where_the_cycles_attract` | the inequalities against the multipliers on 160 000 points; escape within 2000 steps; the numbers of points against $\frac{3\pi}{8}$ and $\frac{\pi}{16}$ | exact; none; 1 %, 2 % |
 | `test_area_of_the_cardioid` | the integral along the curve against $\frac{3\pi}{8}$; points 0.1 % off the curve | $1 \times 10^{-13}$ (relative); exact |
-| `test_area_converges_within_the_stated_error` | the area for $n = 64, \dots, 1024$ against 1.5065918849; the stated error at $n = 1024$ against $10^{-3}$ and against that at $n = 64$; the estimate at $n = 1024$ against 1.5066 | stated error; $\le 10^{-3}$, $\le \frac18$; $5 \times 10^{-4}$ |
+| `test_area_converges_within_the_stated_error` | the area for $n = 64, \dots, 1024$ with $32n$ steps against 1.5065918849; the stated error at $n = 1024$ against $10^{-3}$ and against that at $n = 64$; the estimate at $n = 1024$ against 1.5066 | stated error; $\le 10^{-3}$, $\le \frac18$; $5 \times 10^{-4}$ |
 | `test_area_theorem_bounds` | $b_0, \dots, b_7$ against OEIS A054670 and A054671; the bounds for 8 to 2048 coefficients fall and stay above 1.68288 | $1 \times 10^{-15}$; strict |
 | `test_worse_keeps_nan` | the helper `worse` that folds the largest error: `worse(NaN, 1)` and `worse(1, NaN)` are NaN, so an error seeded with NaN for a refused call stays NaN; `worse(1, 2)` and `worse(2, 1)` are 2 | exact |
 

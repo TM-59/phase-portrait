@@ -78,8 +78,8 @@ static void test_area_converges_within_the_stated_error(void)
 {
     double first = NAN, last = NAN;
     for (int n = 64; n <= 1024; n *= 2) {
-        MandelbrotArea a = mandelbrot_area(n, 8 * n, 16, 2026);
-        printf("  n = %4d, %5d steps: %.6f, spread %.1e, excess %.1e\n", n, 8 * n, a.area, a.spread,
+        MandelbrotArea a = mandelbrot_area(n, 32 * n, 16, 2026);
+        printf("  n = %4d, %5d steps: %.6f, spread %.1e, excess %.1e\n", n, 32 * n, a.area, a.spread,
                a.excess);
         CHECK_LE(fabs(a.area - AREA), a.error);
         CHECK_REL(a.error, 3 * a.spread + a.excess, 1e-14);
