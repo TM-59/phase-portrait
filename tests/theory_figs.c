@@ -165,7 +165,8 @@ int main(int argc, char **argv)
                     "|---|---|---|\n",
             CELLS);
     int bad = coefficients() | partial_sums() | mean_square() | gibbs_zoom() | gibbs() |
-              figs_picard();
+              figs_picard() |
+              figs_stability();
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");
         return 1;

@@ -43,6 +43,21 @@ Integrating $y' = f(t, y)$ with a guess on the right and repeating converges to 
 
 The last equation has no Lipschitz constant at $y = 0$, and the limit depends on the guess: from $\varphi_0 = 0$ the iterates stay at 0, which is a solution as well.
 
+### Linear stability of fixed points
+
+The eigenvalues of the Jacobian at a fixed point say whether its neighbours come back or leave and whether they turn: saddle, node, spiral or centre. The tests compare this with the type that 16 orbits show when they are followed forwards and backwards in time, without looking at the eigenvalues ([src/stability.c](src/stability.c), theory in [docs/theory/03-linear-stability.md](docs/theory/03-linear-stability.md)).
+
+![Orbits of the damped pendulum](docs/theory/figures/pendulum.svg)
+
+| Check | Measured | Theory | Tolerance |
+|---|---|---|---|
+| Type shown by the orbits, 84 matrices with 42 pairs of trace and determinant | 84 of 84 as the eigenvalues say | all | exact |
+| Angular frequency of a small swing of the pendulum, $c = 0.3$ | 0.988685992 | $\sqrt{1 - c^2/4} = 0.988685997$ | $1 \times 10^{-5}$ (relative) |
+| Growth rate away from the top | 0.861187421 | $-c/2 + \sqrt{1 + c^2/4} = 0.861187421$ | $1 \times 10^{-6}$ (relative) |
+| $x' = -y - xr^2$, $y' = x - yr^2$: radius at $t = 40$ from 0.1 | 0.074535599 | $0.1/\sqrt{1.8} = 0.074535599$ | $1 \times 10^{-8}$ (relative) |
+
+The last system has a centre as linear part, yet its orbits spiral in: with eigenvalues on the imaginary axis the linear part decides nothing.
+
 ## Running
 
 ```sh
@@ -57,7 +72,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Analysis and differential equations: Linear stability of fixed points, Lorenz system and the largest Lyapunov exponent, Logistic map and the Feigenbaum constant, Mandelbrot set and its area estimate, Residue theorem for real integrals, Conformal maps preserve angles, Heat equation and the maximum principle.
+Analysis and differential equations: Lorenz system and the largest Lyapunov exponent, Logistic map and the Feigenbaum constant, Mandelbrot set and its area estimate, Residue theorem for real integrals, Conformal maps preserve angles, Heat equation and the maximum principle.
 
 ## License
 

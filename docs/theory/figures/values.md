@@ -63,3 +63,48 @@ Square wave with jump 2 at x = 0; integrals by the three-point Gauss-Legendre ru
 | picard error | n = 18 | largest error on [0, 1] 8.882e-16, 1 / n! = 1.562e-16 |
 | picard error | n = 19 | largest error on [0, 1] 8.882e-16, 1 / n! = 8.221e-18 |
 | picard error | n = 20 | largest error on [0, 1] 8.882e-16, 1 / n! = 4.110e-19 |
+| trace-determinant | trace -3, determinant -2 | eigenvalues 0.561553 +0.000000i, -3.561553 +0.000000i; orbits: saddle |
+| trace-determinant | trace -3, determinant -1 | eigenvalues 0.302776 +0.000000i, -3.302776 +0.000000i; orbits: saddle |
+| trace-determinant | trace -3, determinant 0.5 | eigenvalues -0.177124 +0.000000i, -2.822876 +0.000000i; orbits: stable node |
+| trace-determinant | trace -3, determinant 1 | eigenvalues -0.381966 +0.000000i, -2.618034 +0.000000i; orbits: stable node |
+| trace-determinant | trace -3, determinant 2.25 | eigenvalues -1.500000 +0.000000i, -1.500000 +0.000000i; orbits: stable node |
+| trace-determinant | trace -3, determinant 4 | eigenvalues -1.500000 +1.322876i, -1.500000 -1.322876i; orbits: stable spiral |
+| trace-determinant | trace -2, determinant -2 | eigenvalues 0.732051 +0.000000i, -2.732051 +0.000000i; orbits: saddle |
+| trace-determinant | trace -2, determinant -1 | eigenvalues 0.414214 +0.000000i, -2.414214 +0.000000i; orbits: saddle |
+| trace-determinant | trace -2, determinant 0.5 | eigenvalues -0.292893 +0.000000i, -1.707107 +0.000000i; orbits: stable node |
+| trace-determinant | trace -2, determinant 1 | eigenvalues -1.000000 +0.000000i, -1.000000 +0.000000i; orbits: stable node |
+| trace-determinant | trace -2, determinant 2.25 | eigenvalues -1.000000 +1.118034i, -1.000000 -1.118034i; orbits: stable spiral |
+| trace-determinant | trace -2, determinant 4 | eigenvalues -1.000000 +1.732051i, -1.000000 -1.732051i; orbits: stable spiral |
+| trace-determinant | trace -1, determinant -2 | eigenvalues 1.000000 +0.000000i, -2.000000 +0.000000i; orbits: saddle |
+| trace-determinant | trace -1, determinant -1 | eigenvalues 0.618034 +0.000000i, -1.618034 +0.000000i; orbits: saddle |
+| trace-determinant | trace -1, determinant 0.5 | eigenvalues -0.500000 +0.500000i, -0.500000 -0.500000i; orbits: stable spiral |
+| trace-determinant | trace -1, determinant 1 | eigenvalues -0.500000 +0.866025i, -0.500000 -0.866025i; orbits: stable spiral |
+| trace-determinant | trace -1, determinant 2.25 | eigenvalues -0.500000 +1.414214i, -0.500000 -1.414214i; orbits: stable spiral |
+| trace-determinant | trace -1, determinant 4 | eigenvalues -0.500000 +1.936492i, -0.500000 -1.936492i; orbits: stable spiral |
+| trace-determinant | trace 0, determinant -2 | eigenvalues 1.414214 +0.000000i, -1.414214 +0.000000i; orbits: saddle |
+| trace-determinant | trace 0, determinant -1 | eigenvalues 1.000000 +0.000000i, -1.000000 +0.000000i; orbits: saddle |
+| trace-determinant | trace 0, determinant 0.5 | eigenvalues 0.000000 +0.707107i, 0.000000 -0.707107i; orbits: centre |
+| trace-determinant | trace 0, determinant 1 | eigenvalues 0.000000 +1.000000i, 0.000000 -1.000000i; orbits: centre |
+| trace-determinant | trace 0, determinant 2.25 | eigenvalues 0.000000 +1.500000i, 0.000000 -1.500000i; orbits: centre |
+| trace-determinant | trace 0, determinant 4 | eigenvalues 0.000000 +2.000000i, 0.000000 -2.000000i; orbits: centre |
+| trace-determinant | trace 1, determinant -2 | eigenvalues 2.000000 +0.000000i, -1.000000 +0.000000i; orbits: saddle |
+| trace-determinant | trace 1, determinant -1 | eigenvalues 1.618034 +0.000000i, -0.618034 +0.000000i; orbits: saddle |
+| trace-determinant | trace 1, determinant 0.5 | eigenvalues 0.500000 +0.500000i, 0.500000 -0.500000i; orbits: unstable spiral |
+| trace-determinant | trace 1, determinant 1 | eigenvalues 0.500000 +0.866025i, 0.500000 -0.866025i; orbits: unstable spiral |
+| trace-determinant | trace 1, determinant 2.25 | eigenvalues 0.500000 +1.414214i, 0.500000 -1.414214i; orbits: unstable spiral |
+| trace-determinant | trace 1, determinant 4 | eigenvalues 0.500000 +1.936492i, 0.500000 -1.936492i; orbits: unstable spiral |
+| trace-determinant | trace 2, determinant -2 | eigenvalues 2.732051 +0.000000i, -0.732051 +0.000000i; orbits: saddle |
+| trace-determinant | trace 2, determinant -1 | eigenvalues 2.414214 +0.000000i, -0.414214 +0.000000i; orbits: saddle |
+| trace-determinant | trace 2, determinant 0.5 | eigenvalues 1.707107 +0.000000i, 0.292893 +0.000000i; orbits: unstable node |
+| trace-determinant | trace 2, determinant 1 | eigenvalues 1.000000 +0.000000i, 1.000000 +0.000000i; orbits: unstable node |
+| trace-determinant | trace 2, determinant 2.25 | eigenvalues 1.000000 +1.118034i, 1.000000 -1.118034i; orbits: unstable spiral |
+| trace-determinant | trace 2, determinant 4 | eigenvalues 1.000000 +1.732051i, 1.000000 -1.732051i; orbits: unstable spiral |
+| trace-determinant | trace 3, determinant -2 | eigenvalues 3.561553 +0.000000i, -0.561553 +0.000000i; orbits: saddle |
+| trace-determinant | trace 3, determinant -1 | eigenvalues 3.302776 +0.000000i, -0.302776 +0.000000i; orbits: saddle |
+| trace-determinant | trace 3, determinant 0.5 | eigenvalues 2.822876 +0.000000i, 0.177124 +0.000000i; orbits: unstable node |
+| trace-determinant | trace 3, determinant 1 | eigenvalues 2.618034 +0.000000i, 0.381966 +0.000000i; orbits: unstable node |
+| trace-determinant | trace 3, determinant 2.25 | eigenvalues 1.500000 +0.000000i, 1.500000 +0.000000i; orbits: unstable node |
+| trace-determinant | trace 3, determinant 4 | eigenvalues 1.500000 +1.322876i, 1.500000 -1.322876i; orbits: unstable spiral |
+| centre | a = -1 | r(40) = 0.074535599, formula 0.074535599 |
+| centre | a = 0 | r(40) = 0.100000000, formula 0.100000000 |
+| centre | a = 1 | r(40) = 0.223606797, formula 0.223606798 |
